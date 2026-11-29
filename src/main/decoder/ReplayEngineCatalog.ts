@@ -49,6 +49,7 @@ export const REPLAY_ENGINE_CATALOG = [
   { commit: "7f34e15908286d490715c6e4af8c47df5b1b3fcc", source: "vendor/OpenFrontIO-7f34e1590828", bundleId: "7f34e1590828" },
   { commit: "445721718207b6e0f068258cd8ff2eccd13d198e", source: "vendor/OpenFrontIO-445721718207", bundleId: "445721718207" },
   { commit: "32b10caebb17230ab7c5a6027f17d3b2427c3481", source: "vendor/OpenFrontIO-32b10caebb17", bundleId: "32b10caebb17" },
+  { commit: "3533320f3e1bfae6d9e5ff3eda3c0083433a7763", source: "vendor/OpenFrontIO-3533320f3e1b", bundleId: "3533320f3e1b" },
 ] as const;
 
 export const SUPPORTED_OPENFRONT_COMMITS = REPLAY_ENGINE_CATALOG.map((engine) => engine.commit);

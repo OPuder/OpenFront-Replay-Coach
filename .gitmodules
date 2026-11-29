@@ -44,3 +44,6 @@
 [submodule "vendor/OpenFrontIO-32b10caebb17"]
 	path = vendor/OpenFrontIO-32b10caebb17
 	url = https://github.com/openfrontio/OpenFrontIO.git
+[submodule "vendor/OpenFrontIO-3533320f3e1b"]
+	path = vendor/OpenFrontIO-3533320f3e1b
+	url = https://github.com/openfrontio/OpenFrontIO.git

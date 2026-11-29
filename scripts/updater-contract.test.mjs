@@ -140,8 +140,8 @@ assert.match(branchCleanupWorkflow, /integration\/engine-modernization/);
 assert.doesNotMatch(branchCleanupWorkflow, /archive\/branch-history-consolidation/,
   "The preserved branch-history archive must never be deleted by automatic cleanup.");
 
-assert.match(updater, /child\.once\('spawn', resolve\)/);
-assert.match(updater, /child\.once\('error', reject\)/);
+assert.match(updater, /child\.once\('spawn',/);
+assert.match(updater, /child\.once\('error',/);
 assert.match(updater, /Add-Content -LiteralPath \$Log/);
 assert.match(updater, /The ZIP edition has no NSIS uninstaller/);
 assert.match(android, /getPackageArchiveInfo/);

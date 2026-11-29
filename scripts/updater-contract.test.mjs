@@ -199,6 +199,8 @@ assert.match(sharedEnginePreparation, /actions\/upload-artifact@v4/);
 assert.match(sharedEnginePreparation, /src\/renderer\/engine\/replay-engine-\*\.js/);
 assert.match(sharedEnginePreparation, /\.openfront-engine-build\.json/);
 assert.match(sharedEnginePreparation, /retention-days: 1/);
+assert.match(sharedEnginePreparation, /include-hidden-files: true/,
+  "The shared artifact must include its hidden cache manifest so downstream cache verification can succeed.");
 for (const jobName of ["validate-replay", "build-windows", "build-android"]) {
   const block = workflowJobBlock(jobName);
   assert.match(block, /needs: \[prepare-release, prepare-engine-bundles\]/,

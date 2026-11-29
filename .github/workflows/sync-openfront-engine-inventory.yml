@@ -1,0 +1,45 @@
+name: Sync OpenFront historical engine inventory
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-openfront-engine-inventory
+  cancel-in-progress: false
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.15.0"
+
+      - name: Scan upstream tags, releases and main
+        run: node scripts/sync-openfront-engine-inventory.mjs
+
+      - name: Commit inventory update to main
+        run: |
+          set -Eeuo pipefail
+          git add engine-build/upstream-inventory.json
+          if git diff --cached --quiet; then
+            echo "Upstream inventory unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build(engine): sync upstream version inventory"
+          git push origin HEAD:main

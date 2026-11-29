@@ -71,4 +71,4 @@ Every main-branch release validates the pinned engine, Windows installer, Window
 
 ## License
 
-The OpenFront engine is included as a pinned upstream submodule. Its AGPL-3.0 license text is shipped in the Windows package. See the upstream project and the license file for the applicable terms.
+The pinned OpenFront engine's AGPL-3.0 license and upstream additional terms are included in both Windows editions and the Android APK under `licenses/OpenFrontIO-AGPL-3.0.txt`. The app identifies itself as an unofficial companion, displays the upstream copyright notice and links to the license. See the upstream project and the included license for the applicable terms.

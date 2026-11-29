@@ -35,6 +35,6 @@ OPTIONALE BROWSER-VERSION
 QUELLCODE UND LIZENZ
 Der Coach bindet den OpenFront-Replay-Prozessor und die Engine aus dem fest gepinnten OpenFrontIO-Quellstand ein:
 https://github.com/openfrontio/OpenFrontIO/tree/bc3e3334c573c4959ec6a6745df6826d07233b4d
-Der mitgelieferte OpenFrontIO-Lizenztext liegt unter resources/licenses/OpenFrontIO-AGPL-3.0.txt.
+Der mitgelieferte OpenFrontIO-Lizenztext liegt unter resources/licenses/OpenFrontIO-AGPL-3.0.txt (Windows) und assets/public/licenses/OpenFrontIO-AGPL-3.0.txt (Android).
 Der vollständige Coach-Quellcode einschließlich Build-Anleitung und Engine-Pinning ist verfügbar unter:
 https://github.com/OPuder/OpenFront-Replay-Coach

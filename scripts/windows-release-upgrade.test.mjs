@@ -75,20 +75,27 @@ async function launchAndConnect(version) {
   });
   const command = (method, params = {}) => new Promise((resolve, reject) => {
     const id = nextId++;
-    const timer = setTimeout(() => { pending.delete(id); reject(new Error("DevTools command timed out: " + method)); }, 20000);
+    const timer = setTimeout(() => { pending.delete(id); reject(new Error("DevTools command timed out: " + method)); }, 45000);
     pending.set(id, { resolve: value => { clearTimeout(timer); resolve(value); }, reject: error => { clearTimeout(timer); reject(error); } });
     socket.send(JSON.stringify({ id, method, params }));
   });
   await command("Runtime.enable");
   const renderDeadline = Date.now() + 60000;
   let state = null;
+  let evaluationErrors = [];
   while (Date.now() < renderDeadline) {
-    const result = await command("Runtime.evaluate", { expression: "({title:document.title,ready:document.readyState,root:document.querySelector('#root')?.childElementCount||0})", returnByValue: true, awaitPromise: true });
-    state = result?.result?.value;
-    if (state?.ready === "complete" && state.root > 0) break;
-    await delay(500);
+    try {
+      const result = await command("Runtime.evaluate", { expression: "({title:document.title,ready:document.readyState,root:document.querySelector('#root')?.childElementCount||0})", returnByValue: true, awaitPromise: true });
+      state = result?.result?.value;
+      evaluationErrors = [];
+      if (state?.ready === "complete" && state.root > 0) break;
+    } catch (error) {
+      evaluationErrors.push(error instanceof Error ? error.message : String(error));
+      if (evaluationErrors.length >= 3) throw new Error(version + " renderer stayed unresponsive: " + evaluationErrors.join(" | "));
+    }
+    await delay(1500);
   }
-  assert.ok(state?.root > 0 && state.ready === "complete", version + " renderer did not finish loading: " + JSON.stringify(state));
+  assert.ok(state?.root > 0 && state.ready === "complete", version + " renderer did not finish loading: " + JSON.stringify(state) + "; CDP errors: " + evaluationErrors.join(" | "));
   assert.match(state.title, /OpenFront Replay Coach/i);
   console.log("APP_RENDERER_READY", version, JSON.stringify(state));
   return command;

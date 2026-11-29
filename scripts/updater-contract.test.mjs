@@ -619,7 +619,7 @@ const engineCacheWorkflows = [
   read(".github/workflows/release-on-main.yml"),
 ];
 for (const workflow of engineCacheWorkflows) {
-  assert.match(workflow, /actions\/cache@v4[\s\S]*?path: \.git\/modules[\s\S]*?key: openfront-engine-git-\$\{\{ runner\.os \}\}-\$\{\{ hashFiles\('\.gitmodules', 'engine-build\/engines\.json'\) \}\}/,
+  assert.match(workflow, /actions\/cache@v6\.1\.0[\s\S]*?path: \.git\/modules[\s\S]*?key: openfront-engine-git-\$\{\{ runner\.os \}\}-\$\{\{ hashFiles\('\.gitmodules', 'engine-build\/engines\.json'\) \}\}/,
     "Engine cache must be keyed by runner OS, .gitmodules and the exact engine catalog.");
   assert.doesNotMatch(workflow, /openfront-engine-git-\$\{\{ runner\.os \}\}-\$\{\{ github\.job \}\}/,
     "Engine Git objects must be shared across jobs.");

@@ -106,11 +106,11 @@ async function scheduleWindowsInstall(downloadPath: string, portable: boolean): 
   ].join('\\n'), 'utf8');
   const common = [
     "$ErrorActionPreference = 'Stop'",
+    '$Log = ' + quotePowerShell(logPath),
     "Add-Content -LiteralPath $Log -Value ('[' + (Get-Date -Format o) + '] PowerShell helper gestartet.')",
     '$ProcessIdToWait = ' + processId,
     '$Executable = ' + quotePowerShell(executable),
     '$Download = ' + quotePowerShell(downloadPath),
-    '$Log = ' + quotePowerShell(logPath),
     'try { Wait-Process -Id $ProcessIdToWait -ErrorAction SilentlyContinue } catch {}',
     'Start-Sleep -Milliseconds 900'
   ].join('\n');

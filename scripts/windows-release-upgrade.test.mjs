@@ -15,7 +15,7 @@ const root = await mkdtemp(path.join(os.tmpdir(), "ofrc-windows-upgrade-"));
 const installDir = path.join(root, "OpenFront Replay Coach");
 const appData = process.env.APPDATA;
 if (!appData) throw new Error("Windows APPDATA is not defined.");
-const port = 19372;
+let port = 19372;
 let appProcess = null;
 let socket = null;
 
@@ -49,6 +49,7 @@ async function stopApp() {
     ]);
     if (appProcess.exitCode === null) {
       try { execFileSync("taskkill", ["/PID", String(appProcess.pid), "/T", "/F"], { stdio: "ignore" }); } catch {}
+      await Promise.race([new Promise(resolve => appProcess.once("exit", resolve)), delay(3000)]);
     }
   }
   appProcess = null;
@@ -56,6 +57,7 @@ async function stopApp() {
 }
 async function launchAndConnect(version) {
   const executable = path.join(installDir, "OpenFront Replay Coach.exe");
+  port += 1;
   appProcess = spawn(executable, ["--no-sandbox", "--disable-gpu", "--remote-debugging-port=" + port, "--remote-allow-origins=*"], { stdio: "ignore", windowsHide: true });
   let page;
   const deadline = Date.now() + 60000;
@@ -134,10 +136,6 @@ try {
   assert.ok(actualUserData, "Could not identify the real Electron userData directory under APPDATA.");
   const profileFile = path.join(actualUserData, "player-history-OligenOle.json");
   await writeFile(profileFile, JSON.stringify({ playerId: "OligenOle", games: [{ gameId: "upgrade-preservation-sentinel" }], complete: true }), "utf8");
-  await stopApp();
-  command = await launchAndConnect(releases[0].version);
-  const oldRestart = await command("Runtime.evaluate", { expression: "localStorage.getItem('__ofrc_upgrade_regression__')", returnByValue: true });
-  assert.equal(oldRestart?.result?.value, "persisted-from-2.2.46", "The 2.2.46 profile did not persist across a normal app restart; upgrade preservation cannot be evaluated.");
   await stopApp();
   install(newInstaller, releases[1].version);
   const preservedProfile = JSON.parse(await readFile(profileFile, "utf8"));

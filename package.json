@@ -69,7 +69,7 @@
     },
     "extraResources": [
       {
-        "from": "vendor/OpenFrontIO/LICENSE",
+        "from": "licenses/OpenFrontIO-AGPL-3.0.txt",
         "to": "licenses/OpenFrontIO-AGPL-3.0.txt"
       }
     ],

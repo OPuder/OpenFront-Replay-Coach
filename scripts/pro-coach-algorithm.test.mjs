@@ -19,6 +19,29 @@ test('does not invent a match score or tactical finding without verified samples
  assert.equal(report.metrics[0].value,'–');
 });
 
+test('omits zero-only territory, gold and troop trajectories when state values are unavailable',()=>{
+ const review={...engineReview,startTiles:0,endTiles:0,tilesGained:0,startGold:0,endGold:0,startTroops:0,endTroops:0};
+ const samples=[
+  {tick:0,frame:0,players:[enginePlayer({tiles:0,gold:0,troops:0,goldEarned:100,tradeGold:20})]},
+  {tick:1000,frame:1000,players:[enginePlayer({tiles:0,gold:0,troops:0,goldEarned:400,tradeGold:200})]},
+ ];
+ const insights=buildEngineCoachInsights(review,[],samples);
+ assert.ok(!insights.some(item=>["territory-trajectory","gold-trajectory","troop-trajectory"].includes(item.id)));
+ assert.ok(insights.some(item=>item.id==="income-source-profile"));
+});
+
+test('uses observed sample state for territory, gold and troop trajectories',()=>{
+ const review={...engineReview,startTiles:0,endTiles:0,tilesGained:0,startGold:0,endGold:0,startTroops:0,endTroops:0};
+ const samples=[
+  {tick:0,frame:0,players:[enginePlayer({tiles:50,gold:500,troops:1000})]},
+  {tick:1000,frame:1000,players:[enginePlayer({tiles:65,gold:350,troops:1200})]},
+ ];
+ const insights=buildEngineCoachInsights(review,[],samples);
+ assert.match(insights.find(item=>item.id==="territory-trajectory").evidence,/50.*65/);
+ assert.match(insights.find(item=>item.id==="gold-trajectory").evidence,/500.*350/);
+ assert.match(insights.find(item=>item.id==="troop-trajectory").evidence,/1.000.*1.200/);
+});
+
 test('calculates per-phase territory and gross income rates from the selected player only',()=>{
  const samples=[sample(0,{tiles:100,goldEarned:100}),sample(1700,{tiles:160,goldEarned:700}),sample(3000,{tiles:180,goldEarned:900}),sample(4100,{tiles:220,goldEarned:1300}),sample(5000,{tiles:230,goldEarned:1500}),sample(5900,{tiles:250,goldEarned:1700})];
  const report=buildProCoachReport(samples,[],'p1',600);

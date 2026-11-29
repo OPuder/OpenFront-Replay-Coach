@@ -103,7 +103,7 @@ async function scheduleWindowsInstall(downloadPath: string, portable: boolean): 
     'PowerShell script: ' + scriptPath,
     'Parent PID: ' + processId,
     ''
-  ].join('\\n'), 'utf8');
+  ].join('\n'), 'utf8');
   const common = [
     "$ErrorActionPreference = 'Stop'",
     '$Log = ' + quotePowerShell(logPath),
@@ -236,11 +236,11 @@ async function scheduleWindowsInstall(downloadPath: string, portable: boolean): 
   // Do not quit until Windows confirms that the detached helper process exists.
   await new Promise<void>((resolve, reject) => {
     child.once('spawn', () => {
-      fs.appendFile(logPath, '[' + new Date().toISOString() + '] PowerShell-Prozess gestartet.\\n').catch(() => undefined);
+      fs.appendFile(logPath, '[' + new Date().toISOString() + '] PowerShell-Prozess gestartet.\n').catch(() => undefined);
       resolve();
     });
     child.once('error', error => {
-      fs.appendFile(logPath, '[' + new Date().toISOString() + '] PowerShell konnte nicht gestartet werden: ' + String(error) + '\\n').catch(() => undefined);
+      fs.appendFile(logPath, '[' + new Date().toISOString() + '] PowerShell konnte nicht gestartet werden: ' + String(error) + '\n').catch(() => undefined);
       reject(error);
     });
   });

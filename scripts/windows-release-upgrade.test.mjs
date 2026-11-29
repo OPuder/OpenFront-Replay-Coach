@@ -17,6 +17,7 @@ const userData = path.join(root, "electron-user-data");
 let port = 19372;
 let appProcess = null;
 let socket = null;
+const appOutput = [];
 
 async function downloadAndVerify(release) {
   const response = await fetch(release.url, { signal: AbortSignal.timeout(180000) });
@@ -57,7 +58,9 @@ async function stopApp() {
 async function launchAndConnect(version) {
   const executable = path.join(installDir, "OpenFront Replay Coach.exe");
   port += 1;
-  appProcess = spawn(executable, ["--no-sandbox", "--disable-gpu", "--user-data-dir=" + userData, "--remote-debugging-port=" + port, "--remote-allow-origins=*"], { stdio: "ignore", windowsHide: true });
+  appProcess = spawn(executable, ["--no-sandbox", "--disable-gpu", "--user-data-dir=" + userData, "--remote-debugging-port=" + port, "--remote-allow-origins=*"], { stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
+  appProcess.stdout?.on("data", chunk => appOutput.push(String(chunk)));
+  appProcess.stderr?.on("data", chunk => appOutput.push(String(chunk)));
   let page;
   const deadline = Date.now() + 60000;
   while (Date.now() < deadline) {
@@ -86,13 +89,15 @@ async function launchAndConnect(version) {
     pending.delete(message.id);
     if (message.error) waiter.reject(new Error(message.error.message)); else waiter.resolve(message.result);
   });
-  const command = (method, params = {}) => new Promise((resolve, reject) => {
+  const command = (method, params = {}, timeoutMs = 15000) => new Promise((resolve, reject) => {
     const id = nextId++;
-    const timer = setTimeout(() => { pending.delete(id); reject(new Error("DevTools command timed out: " + method)); }, 45000);
+    const timer = setTimeout(() => { pending.delete(id); reject(new Error("DevTools command timed out: " + method)); }, timeoutMs);
     pending.set(id, { resolve: value => { clearTimeout(timer); resolve(value); }, reject: error => { clearTimeout(timer); reject(error); } });
     socket.send(JSON.stringify({ id, method, params }));
   });
-  await command("Runtime.enable");
+  await command("Runtime.enable", {}, 45000);
+  await command("Page.enable", {}, 45000);
+  await command("Log.enable", {}, 45000).catch(() => null);
   const renderDeadline = Date.now() + 60000;
   let state = null;
   let evaluationErrors = [];
@@ -108,7 +113,7 @@ async function launchAndConnect(version) {
     }
     await delay(1500);
   }
-  assert.ok(state?.root > 0 && state.ready === "complete", version + " renderer did not finish loading: " + JSON.stringify(state) + "; CDP errors: " + evaluationErrors.join(" | "));
+  assert.ok(state?.root > 0 && state.ready === "complete", version + " renderer did not finish loading: " + JSON.stringify(state) + "; CDP errors: " + evaluationErrors.join(" | ") + "; app output: " + appOutput.slice(-20).join("").slice(-8000));
   assert.match(state.title, /OpenFront Replay Coach/i);
   console.log("APP_RENDERER_READY", version, JSON.stringify(state));
   return command;

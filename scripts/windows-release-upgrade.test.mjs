@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { spawn, spawnSync, execFileSync } from "node:child_process";
-import { access, mkdtemp, readdir, rm, writeFile, readFile } from "node:fs/promises";
+import { access, mkdtemp, rm, writeFile, readFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
@@ -13,8 +13,7 @@ const releases = [
 ];
 const root = await mkdtemp(path.join(os.tmpdir(), "ofrc-windows-upgrade-"));
 const installDir = path.join(root, "OpenFront Replay Coach");
-const appData = process.env.APPDATA;
-if (!appData) throw new Error("Windows APPDATA is not defined.");
+const userData = path.join(root, "electron-user-data");
 let port = 19372;
 let appProcess = null;
 let socket = null;
@@ -58,7 +57,7 @@ async function stopApp() {
 async function launchAndConnect(version) {
   const executable = path.join(installDir, "OpenFront Replay Coach.exe");
   port += 1;
-  appProcess = spawn(executable, ["--no-sandbox", "--disable-gpu", "--remote-debugging-port=" + port, "--remote-allow-origins=*"], { stdio: "ignore", windowsHide: true });
+  appProcess = spawn(executable, ["--no-sandbox", "--disable-gpu", "--user-data-dir=" + userData, "--remote-debugging-port=" + port, "--remote-allow-origins=*"], { stdio: "ignore", windowsHide: true });
   let page;
   const deadline = Date.now() + 60000;
   while (Date.now() < deadline) {
@@ -123,17 +122,8 @@ try {
   const seeded = await command("Runtime.evaluate", { expression: "localStorage.setItem('__ofrc_upgrade_regression__','persisted-from-2.2.46'); localStorage.getItem('__ofrc_upgrade_regression__')", returnByValue: true });
   assert.equal(seeded?.result?.value, "persisted-from-2.2.46", "Could not seed persistent renderer storage in 2.2.46.");
   await delay(2000);
-  const appDataEntries = await readdir(appData, { withFileTypes: true });
-  let actualUserData = null;
-  for (const entry of appDataEntries.filter(item => item.isDirectory())) {
-    const candidate = path.join(appData, entry.name);
-    try {
-      await access(path.join(candidate, "Local Storage", "leveldb", "CURRENT"));
-      actualUserData = candidate;
-      break;
-    } catch {}
-  }
-  assert.ok(actualUserData, "Could not identify the real Electron userData directory under APPDATA.");
+  await access(path.join(userData, "Local Storage", "leveldb", "CURRENT"));
+  const actualUserData = userData;
   const profileFile = path.join(actualUserData, "player-history-OligenOle.json");
   await writeFile(profileFile, JSON.stringify({ playerId: "OligenOle", games: [{ gameId: "upgrade-preservation-sentinel" }], complete: true }), "utf8");
   await stopApp();

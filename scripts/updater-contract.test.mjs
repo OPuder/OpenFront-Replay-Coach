@@ -44,7 +44,7 @@ assert.match(updater, /auto-update-attempt\.json/);
 assert.match(updater, /previousAttempt\?\.targetVersion === version/);
 assert.match(updater, /repeated restart|Wiederholter Neustart wird verhindert/);
 assert.match(updater, /clearAutoUpdateAttempt\(\)/);
-assert.match(updater, /update-install\\.log/);
+assert.match(updater, /update-install\.log/);
 assert.match(updater, /Update helper wird vorbereitet/);
 assert.match(updater, /PowerShell helper gestartet/);
 assert.match(updater, /PowerShell-Prozess gestartet/);

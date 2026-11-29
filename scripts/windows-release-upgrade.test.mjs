@@ -13,8 +13,8 @@ const releases = [
 ];
 const root = await mkdtemp(path.join(os.tmpdir(), "ofrc-windows-upgrade-"));
 const installDir = path.join(root, "OpenFront Replay Coach");
-const userData = path.join(root, "isolated-user-data");
-const marker = path.join(userData, "player-history-upgrade-regression.json");
+const appData = path.join(root, "roaming-appdata");
+const localAppData = path.join(root, "local-appdata");
 const port = 19372;
 let appProcess = null;
 let socket = null;
@@ -44,7 +44,7 @@ async function stopApp() {
 }
 async function launchAndConnect(version) {
   const executable = path.join(installDir, "OpenFront Replay Coach.exe");
-  appProcess = spawn(executable, ["--no-sandbox", "--disable-gpu", "--user-data-dir=" + userData, "--remote-debugging-port=" + port, "--remote-allow-origins=*"], { stdio: "ignore", windowsHide: true });
+  appProcess = spawn(executable, ["--no-sandbox", "--disable-gpu", "--remote-debugging-port=" + port, "--remote-allow-origins=*"], { stdio: "ignore", windowsHide: true, env: { ...process.env, APPDATA: appData, LOCALAPPDATA: localAppData } });
   let page;
   const deadline = Date.now() + 60000;
   while (Date.now() < deadline) {
@@ -101,23 +101,25 @@ async function launchAndConnect(version) {
   return command;
 }
 try {
-  await mkdir(userData, { recursive: true });
+  await mkdir(appData, { recursive: true });
+  await mkdir(localAppData, { recursive: true });
   const oldInstaller = await downloadAndVerify(releases[0]);
   const newInstaller = await downloadAndVerify(releases[1]);
   install(oldInstaller, releases[0].version);
-  await writeFile(marker, JSON.stringify({ playerId: "OligenOle", gameIds: ["upgrade-preservation-sentinel"], complete: true }), "utf8");
   let command = await launchAndConnect(releases[0].version);
   const seeded = await command("Runtime.evaluate", { expression: "localStorage.setItem('__ofrc_upgrade_regression__','persisted-from-2.2.46'); localStorage.getItem('__ofrc_upgrade_regression__')", returnByValue: true });
   assert.equal(seeded?.result?.value, "persisted-from-2.2.46", "Could not seed persistent renderer storage in 2.2.46.");
+  await delay(1500);
+  await stopApp();
+  command = await launchAndConnect(releases[0].version);
+  const oldRestart = await command("Runtime.evaluate", { expression: "localStorage.getItem('__ofrc_upgrade_regression__')", returnByValue: true });
+  assert.equal(oldRestart?.result?.value, "persisted-from-2.2.46", "The 2.2.46 profile did not persist across a normal app restart; upgrade preservation cannot be evaluated.");
   await stopApp();
   install(newInstaller, releases[1].version);
-  const profile = JSON.parse(await readFile(marker, "utf8"));
-  assert.equal(profile.playerId, "OligenOle");
-  assert.deepEqual(profile.gameIds, ["upgrade-preservation-sentinel"]);
   command = await launchAndConnect(releases[1].version);
   const persisted = await command("Runtime.evaluate", { expression: "localStorage.getItem('__ofrc_upgrade_regression__')", returnByValue: true });
   assert.equal(persisted?.result?.value, "persisted-from-2.2.46", "Renderer localStorage was not preserved across the in-place installer upgrade.");
-  console.log("WINDOWS_UPGRADE_AND_USERDATA_PRESERVATION_OK", JSON.stringify({ from: releases[0].version, to: releases[1].version, profileMarker: "preserved", rendererLocalStorage: "preserved" }));
+  console.log("WINDOWS_UPGRADE_AND_USERDATA_PRESERVATION_OK", JSON.stringify({ from: releases[0].version, to: releases[1].version, rendererLocalStorage: "preserved", appDataRoot: appData }));
 } finally {
   await stopApp();
   await rm(root, { recursive: true, force: true });

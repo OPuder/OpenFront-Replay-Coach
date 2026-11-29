@@ -166,6 +166,7 @@ jobs:
             .openfront-engine-build.json
           if-no-files-found: error
           retention-days: 1
+          include-hidden-files: true
 
   validate-replay:
     name: Validate real replay fixtures and mixed-engine analysis

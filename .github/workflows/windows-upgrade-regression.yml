@@ -1,0 +1,37 @@
+name: Windows installer upgrade regression
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/main/updater.ts"
+      - "scripts/windows-release-upgrade.test.mjs"
+      - ".github/workflows/windows-upgrade-regression.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/main/updater.ts"
+      - "scripts/windows-release-upgrade.test.mjs"
+      - ".github/workflows/windows-upgrade-regression.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-upgrade-regression-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  upgrade:
+    name: Upgrade 2.2.46 to 2.2.52 and preserve profile data
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out regression test
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.15.0"
+      - name: Install 2.2.46, upgrade in place to 2.2.52, and verify persisted data
+        run: node scripts/windows-release-upgrade.test.mjs

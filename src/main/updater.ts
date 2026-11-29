@@ -91,8 +91,22 @@ async function scheduleWindowsInstall(downloadPath: string, portable: boolean): 
   const targetDirectory = process.env.PORTABLE_EXECUTABLE_DIR || path.dirname(executable);
   const scriptPath = path.join(os.tmpdir(), 'openfront-replay-coach-update-' + processId + '.ps1');
   const logPath = path.join(app.getPath('userData'), 'update-install.log');
+  // Create the diagnostic log in the app process before handing off to PowerShell.
+  // This ensures a log exists even if the detached helper never starts.
+  await fs.mkdir(path.dirname(logPath), { recursive: true });
+  await fs.writeFile(logPath, [
+    '[' + new Date().toISOString() + '] Update helper wird vorbereitet.',
+    'Edition: ' + (portable ? 'Portable' : 'Installer'),
+    'Executable: ' + executable,
+    'Target directory: ' + targetDirectory,
+    'Download: ' + downloadPath,
+    'PowerShell script: ' + scriptPath,
+    'Parent PID: ' + processId,
+    ''
+  ].join('\\n'), 'utf8');
   const common = [
     "$ErrorActionPreference = 'Stop'",
+    "Add-Content -LiteralPath $Log -Value ('[' + (Get-Date -Format o) + '] PowerShell helper gestartet.')",
     '$ProcessIdToWait = ' + processId,
     '$Executable = ' + quotePowerShell(executable),
     '$Download = ' + quotePowerShell(downloadPath),
@@ -221,8 +235,14 @@ async function scheduleWindowsInstall(downloadPath: string, portable: boolean): 
   });
   // Do not quit until Windows confirms that the detached helper process exists.
   await new Promise<void>((resolve, reject) => {
-    child.once('spawn', resolve);
-    child.once('error', reject);
+    child.once('spawn', () => {
+      fs.appendFile(logPath, '[' + new Date().toISOString() + '] PowerShell-Prozess gestartet.\\n').catch(() => undefined);
+      resolve();
+    });
+    child.once('error', error => {
+      fs.appendFile(logPath, '[' + new Date().toISOString() + '] PowerShell konnte nicht gestartet werden: ' + String(error) + '\\n').catch(() => undefined);
+      reject(error);
+    });
   });
   child.unref();
   // Return the IPC handoff before shutting down. The detached helper waits

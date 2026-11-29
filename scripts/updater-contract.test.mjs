@@ -87,6 +87,7 @@ assert.equal(packageJson.build.extraResources[0].from, "public/licenses/OpenFron
   "Windows builds must package the tracked upstream OpenFront license instead of depending on an optional submodule checkout.");
 assert.equal(packageJson.build.extraResources[0].to, "licenses/OpenFrontIO-AGPL-3.0.txt");
 assert.match(rendererMain, /© OpenFront and Contributors/);
+assert.match(rendererMain, /Keine Gewährleistung/);
 assert.match(rendererMain, /Inoffizieller Begleiter, nicht mit OpenFront verbunden/);
 assert.match(rendererMain, /licenses\/OpenFrontIO-AGPL-3\.0\.txt/);
 assert.equal(packageJson.scripts["test:opencode-config"], "node --test scripts/opencode-config.test.mjs",

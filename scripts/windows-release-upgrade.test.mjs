@@ -1,0 +1,117 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { spawn, spawnSync, execFileSync } from "node:child_process";
+import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+
+if (process.platform !== "win32") throw new Error("This regression test must run on Windows.");
+const releases = [
+  { version: "2.2.46", url: "https://github.com/OPuder/OpenFront-Replay-Coach/releases/download/v2.2.46/OpenFront.Replay.Coach.Setup.2.2.46.exe", sha256: "4530e9807054cd5d29a4898a4f692a2244ccecfe13618e2e267b09c271bf05d2" },
+  { version: "2.2.52", url: "https://github.com/OPuder/OpenFront-Replay-Coach/releases/download/v2.2.52/OpenFront.Replay.Coach.Setup.2.2.52.exe", sha256: "2678bbc799e433b5db3a2b3b0ff4814aaf0ab39aeb81796ca942d3d0868a1b3c" },
+];
+const root = await mkdtemp(path.join(os.tmpdir(), "ofrc-windows-upgrade-"));
+const installDir = path.join(root, "OpenFront Replay Coach");
+const userData = path.join(root, "isolated-user-data");
+const marker = path.join(userData, "player-history-upgrade-regression.json");
+const port = 19372;
+let appProcess = null;
+let socket = null;
+
+async function downloadAndVerify(release) {
+  const response = await fetch(release.url, { signal: AbortSignal.timeout(180000) });
+  if (!response.ok) throw new Error("Download " + release.version + " failed: HTTP " + response.status);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  const actual = createHash("sha256").update(bytes).digest("hex");
+  assert.equal(actual, release.sha256, "Installer SHA-256 mismatch for " + release.version);
+  const file = path.join(root, "installer-" + release.version + ".exe");
+  await writeFile(file, bytes, { flag: "wx" });
+  console.log("VERIFIED_INSTALLER", release.version, bytes.length, actual);
+  return file;
+}
+function install(installer, version) {
+  const result = spawnSync(installer, ["/S", "/D=" + installDir], { encoding: "utf8", windowsHide: true, timeout: 180000 });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error("Silent installer " + version + " exited " + result.status + "\n" + result.stdout + "\n" + result.stderr);
+  console.log("INSTALLER_EXIT_OK", version, result.status);
+}
+async function stopApp() {
+  if (socket) { try { socket.close(); } catch {} socket = null; }
+  if (appProcess?.pid) { try { execFileSync("taskkill", ["/PID", String(appProcess.pid), "/T", "/F"], { stdio: "ignore" }); } catch {} }
+  appProcess = null;
+  await delay(1200);
+}
+async function launchAndConnect(version) {
+  const executable = path.join(installDir, "OpenFront Replay Coach.exe");
+  appProcess = spawn(executable, ["--no-sandbox", "--disable-gpu", "--user-data-dir=" + userData, "--remote-debugging-port=" + port, "--remote-allow-origins=*"], { stdio: "ignore", windowsHide: true });
+  let page;
+  const deadline = Date.now() + 60000;
+  while (Date.now() < deadline) {
+    if (appProcess.exitCode !== null) throw new Error(version + " app exited during startup: " + appProcess.exitCode);
+    try {
+      const response = await fetch("http://127.0.0.1:" + port + "/json");
+      const targets = await response.json();
+      page = targets.find(item => item.type === "page" && item.webSocketDebuggerUrl);
+      if (page) break;
+    } catch {}
+    await delay(500);
+  }
+  if (!page) throw new Error(version + " renderer did not expose a DevTools page.");
+  socket = new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("DevTools connection timed out.")), 15000);
+    socket.addEventListener("open", () => { clearTimeout(timer); resolve(); }, { once: true });
+    socket.addEventListener("error", () => { clearTimeout(timer); reject(new Error("DevTools connection failed.")); }, { once: true });
+  });
+  let nextId = 1;
+  const pending = new Map();
+  socket.addEventListener("message", event => {
+    const message = JSON.parse(event.data);
+    if (!message.id || !pending.has(message.id)) return;
+    const waiter = pending.get(message.id);
+    pending.delete(message.id);
+    if (message.error) waiter.reject(new Error(message.error.message)); else waiter.resolve(message.result);
+  });
+  const command = (method, params = {}) => new Promise((resolve, reject) => {
+    const id = nextId++;
+    const timer = setTimeout(() => { pending.delete(id); reject(new Error("DevTools command timed out: " + method)); }, 20000);
+    pending.set(id, { resolve: value => { clearTimeout(timer); resolve(value); }, reject: error => { clearTimeout(timer); reject(error); } });
+    socket.send(JSON.stringify({ id, method, params }));
+  });
+  await command("Runtime.enable");
+  const renderDeadline = Date.now() + 60000;
+  let state = null;
+  while (Date.now() < renderDeadline) {
+    const result = await command("Runtime.evaluate", { expression: "({title:document.title,ready:document.readyState,root:document.querySelector('#root')?.childElementCount||0})", returnByValue: true, awaitPromise: true });
+    state = result?.result?.value;
+    if (state?.ready === "complete" && state.root > 0) break;
+    await delay(500);
+  }
+  assert.ok(state?.root > 0 && state.ready === "complete", version + " renderer did not finish loading: " + JSON.stringify(state));
+  assert.match(state.title, /OpenFront Replay Coach/i);
+  console.log("APP_RENDERER_READY", version, JSON.stringify(state));
+  return command;
+}
+try {
+  await mkdir(userData, { recursive: true });
+  const oldInstaller = await downloadAndVerify(releases[0]);
+  const newInstaller = await downloadAndVerify(releases[1]);
+  install(oldInstaller, releases[0].version);
+  await writeFile(marker, JSON.stringify({ playerId: "OligenOle", gameIds: ["upgrade-preservation-sentinel"], complete: true }), "utf8");
+  let command = await launchAndConnect(releases[0].version);
+  const seeded = await command("Runtime.evaluate", { expression: "localStorage.setItem('__ofrc_upgrade_regression__','persisted-from-2.2.46'); localStorage.getItem('__ofrc_upgrade_regression__')", returnByValue: true });
+  assert.equal(seeded?.result?.value, "persisted-from-2.2.46", "Could not seed persistent renderer storage in 2.2.46.");
+  await stopApp();
+  install(newInstaller, releases[1].version);
+  const profile = JSON.parse(await readFile(marker, "utf8"));
+  assert.equal(profile.playerId, "OligenOle");
+  assert.deepEqual(profile.gameIds, ["upgrade-preservation-sentinel"]);
+  command = await launchAndConnect(releases[1].version);
+  const persisted = await command("Runtime.evaluate", { expression: "localStorage.getItem('__ofrc_upgrade_regression__')", returnByValue: true });
+  assert.equal(persisted?.result?.value, "persisted-from-2.2.46", "Renderer localStorage was not preserved across the in-place installer upgrade.");
+  console.log("WINDOWS_UPGRADE_AND_USERDATA_PRESERVATION_OK", JSON.stringify({ from: releases[0].version, to: releases[1].version, profileMarker: "preserved", rendererLocalStorage: "preserved" }));
+} finally {
+  await stopApp();
+  await rm(root, { recursive: true, force: true });
+}

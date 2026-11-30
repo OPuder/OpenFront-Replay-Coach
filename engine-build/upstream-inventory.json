@@ -1,0 +1,2260 @@
+{
+  "schema": 1,
+  "upstream": "openfrontio/OpenFrontIO",
+  "fetchedAt": "2026-11-30T15:40:38.365Z",
+  "tagCount": 331,
+  "releaseCount": 307,
+  "engines": [
+    {
+      "tag": "attack-meta-test",
+      "commit": "518b52f439c73334c1b79189a764068672caf665",
+      "release": "Attack Meta Test",
+      "publishedAt": "2025-07-27T03:12:54Z",
+      "prerelease": false
+    },
+    {
+      "tag": "main",
+      "commit": "db8817fa9e22dad8468895b3caef36aa4fbd4146",
+      "channel": "main"
+    },
+    {
+      "tag": "meta-test2",
+      "commit": "034b4725f018f0b4a80bcadff5d7dbba76903b1c",
+      "release": "Meta Test",
+      "publishedAt": "2025-07-27T02:51:07Z",
+      "prerelease": true
+    },
+    {
+      "tag": "test-release",
+      "commit": "115da032763480c119f3b120c8ecd6b9a378c628",
+      "release": "test-release",
+      "publishedAt": "2026-08-26T22:39:31Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.3.6",
+      "commit": "a3fc8879b474e6b8ef24d8df9c806bef13677a1a",
+      "tagObject": "5fcb8a755b72afa696533ef2dbee2c3836b6062f"
+    },
+    {
+      "tag": "v0.8.0",
+      "commit": "c2798d46d97edae47db1d733a2e4dc04057b5220"
+    },
+    {
+      "tag": "v0.8.1",
+      "commit": "931f45a22a8886a831d7940f4b506c85154b42ee"
+    },
+    {
+      "tag": "v0.9.0",
+      "commit": "4b1d302eda03c0ea11855f9c446cdd45a1de1f2f"
+    },
+    {
+      "tag": "v0.10.0",
+      "commit": "a95e60efba6412c401a1ae56d82d8867d04f903d"
+    },
+    {
+      "tag": "v0.11.0",
+      "commit": "26ad6633740b23e3b371aa11553c42eae8761aad"
+    },
+    {
+      "tag": "v0.11.1",
+      "commit": "88cec49fe4d106998b5ac962c43c32c64f6dd19b"
+    },
+    {
+      "tag": "v0.12.0",
+      "commit": "2fc81c7d176d7b09c4690ccbc03c213cedf4dcb0"
+    },
+    {
+      "tag": "v0.12.1",
+      "commit": "1762161b83e8a08fa4dddf565106ddebfabb1c97"
+    },
+    {
+      "tag": "v0.12.4",
+      "commit": "e7791b183b676a11f1692990d5d05999b3c5ea32"
+    },
+    {
+      "tag": "v0.12.5",
+      "commit": "9ef0898676716b763ba264ac7e79201de1eb7889"
+    },
+    {
+      "tag": "v0.12.6",
+      "commit": "f87065849d05af115fc170696ec72b65170be0da"
+    },
+    {
+      "tag": "v0.13.0",
+      "commit": "33b3255a3870e5b8c68dfc2fb4556b2204578988"
+    },
+    {
+      "tag": "v0.13.1",
+      "commit": "bd1eb97201c16dbe4eef55acc65c3eccafcf9f68"
+    },
+    {
+      "tag": "v0.14.1",
+      "commit": "a6328f35227df3234fb8878b5706af0870c6aef7"
+    },
+    {
+      "tag": "v0.15.0",
+      "commit": "cc10f3cde8e1989c0966954b12cb1166213efa54"
+    },
+    {
+      "tag": "v0.17.3",
+      "commit": "1dc7864617dd2101b4c666810cfb89795f1450a3"
+    },
+    {
+      "tag": "v0.17.6",
+      "commit": "ea265bc3cc58344b42b48d739dca1626c9e03407"
+    },
+    {
+      "tag": "v0.17.7",
+      "commit": "ea9b8b141d3d5b39a4325e59088b0a67bd734091"
+    },
+    {
+      "tag": "v0.18.0",
+      "commit": "a7bfc58f2659e6af3285a4d33cd65bb90159e591"
+    },
+    {
+      "tag": "v0.19.0",
+      "commit": "afda666812b375d0bec6008f4ab4f75a2bb25981"
+    },
+    {
+      "tag": "v0.20.0",
+      "commit": "88fb2f414c7fb366de5b38c3c6220ccb2863ee26"
+    },
+    {
+      "tag": "v0.23.1",
+      "commit": "b038ef958b5b1b97473b41263a0b26b8ca336d2d"
+    },
+    {
+      "tag": "v0.23.2",
+      "commit": "ced53e174d43d9ed00edbedfb53b91f4f41f4b6d",
+      "release": "v0.23.2",
+      "publishedAt": "2025-06-28T07:11:55Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.3",
+      "commit": "09a516735c920f44f825400ecdf0e42c41b5c823",
+      "release": "v0.23.3",
+      "publishedAt": "2025-06-28T07:12:10Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.4",
+      "commit": "34a835674f5f29976d8a613f61d60b6117aa98d3",
+      "release": "v0.23.4",
+      "publishedAt": "2025-06-28T07:12:25Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.5",
+      "commit": "7d931947b73e1011287d6fc808891211788c83a6",
+      "release": "v0.23.5",
+      "publishedAt": "2025-06-28T07:12:36Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.6",
+      "commit": "c1f137e0981a87bdd2048325aaa201c0868b2019",
+      "release": "v0.23.6",
+      "publishedAt": "2025-06-28T07:12:46Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.7",
+      "commit": "27343047f388f8e85da20f8d834bc89ac97c78d8",
+      "release": "v0.23.7",
+      "publishedAt": "2025-06-28T07:13:03Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.8",
+      "commit": "1059d60fffa6b7ab7dfb784ae970176b0b714283",
+      "release": "v0.23.8",
+      "publishedAt": "2025-06-28T07:13:11Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.9",
+      "commit": "96ad16f9cc6dfdc7940aad80212ee6401231666d",
+      "release": "v0.23.9",
+      "publishedAt": "2025-06-28T07:13:21Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.10",
+      "commit": "97018364e7adc79767ae22051c7c64f2474986ac",
+      "release": "v0.23.10",
+      "publishedAt": "2025-06-17T17:38:54Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.11",
+      "commit": "3364c8f479e9e60c47ab643af14303a17b956375",
+      "release": "v0.23.11",
+      "publishedAt": "2025-06-19T05:55:16Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.12",
+      "commit": "ad58e2d0a88fcf0bbad3ed76b95d572eee2e4a1e",
+      "release": "v0.23.12",
+      "publishedAt": "2025-06-19T05:56:17Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.13",
+      "commit": "be8770d373d47ee8fc5ab818fedc59a84e5102db",
+      "release": "v0.23.13",
+      "publishedAt": "2025-06-21T05:50:58Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.14",
+      "commit": "ed3c6b2393712d15df960a0f988999023977e1b0",
+      "release": "v0.23.14",
+      "publishedAt": "2025-06-21T05:51:10Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.15",
+      "commit": "b97dac0986d28d74d4a1f38e145caeceaa3dec28",
+      "release": "v0.23.15",
+      "publishedAt": "2025-06-28T07:07:41Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.16",
+      "commit": "433964461ad4e46fb6d36aaaba4cbaf3806e8bdb",
+      "release": "v0.23.16",
+      "publishedAt": "2025-06-29T01:15:54Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.17",
+      "commit": "9b3b82580196ef6d57f83e4c35d4299160bcc89a",
+      "release": "v0.23.17",
+      "publishedAt": "2025-07-07T21:41:44Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.18",
+      "commit": "d59d1bba02dda8b4a7af037d6371a2e9081e82f5",
+      "release": "v0.23.18",
+      "publishedAt": "2025-07-18T04:02:13Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.23.19",
+      "commit": "20e08bace4654cc71922b1c0c058a6c689b2bb4c",
+      "release": "v0.23.19",
+      "publishedAt": "2025-07-18T13:24:17Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.0",
+      "commit": "cef2a853dc31b7a29961dbb454681bf28c7ecf9d",
+      "release": "v0.24.0",
+      "publishedAt": "2025-07-18T18:03:55Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.0-beta-meta",
+      "commit": "518b52f439c73334c1b79189a764068672caf665",
+      "release": "Attack Meta Test",
+      "publishedAt": "2025-07-27T03:26:02Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.0-beta-meta-test",
+      "commit": "8f76b81237246d82ffe6d4e684f446b080fba14b",
+      "release": "v0.24.0 Attack Meta Test",
+      "publishedAt": "2025-07-27T03:32:24Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.24.0-beta-meta2",
+      "commit": "034b4725f018f0b4a80bcadff5d7dbba76903b1c",
+      "release": "v0.24.0-beta",
+      "publishedAt": "2025-07-27T03:30:29Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.24.0-beta0",
+      "commit": "9eb275be0f87cee5579e6688e6101ec2ad0a8904",
+      "release": "v0.24.0 Open Beta (meta only)",
+      "publishedAt": "2025-07-05T19:55:12Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.24.0-beta1",
+      "commit": "fc2da5e077ea4ae49b8082de16fca495d0c7918a",
+      "release": "v0.24.0-beta1",
+      "publishedAt": "2025-07-04T20:14:27Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.24.0-beta2",
+      "commit": "05d6c7b8154e562c4783b7828625657a34d06eda",
+      "release": "v0.24.0-beta2",
+      "publishedAt": "2025-07-09T20:11:39Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.24.0-beta3",
+      "commit": "5dd782619204e03103e4ba0e1c9c6d77996d15f9",
+      "release": "v24 Beta 3 release",
+      "publishedAt": "2025-07-15T19:09:50Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.24.0-prerelease",
+      "commit": "a221fee92146caaefdee8a287e341a18da11716b",
+      "release": "v0.24.0 Prerelease",
+      "publishedAt": "2025-07-18T02:23:31Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.24.1",
+      "commit": "123787e29913b304293285532b3745eb14ff288e",
+      "release": "v0.24.1",
+      "publishedAt": "2025-07-20T02:19:56Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.2",
+      "commit": "98420ccf97f4a5917a9fb2baf6ef2d12d6a2558c",
+      "release": "v0.24.2",
+      "publishedAt": "2025-07-21T03:32:35Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.3",
+      "commit": "ed6fca8ac2252e18b3e55ce8c4a9b9f13c8e0b6b",
+      "release": "v0.24.3",
+      "publishedAt": "2025-07-22T20:10:57Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.4",
+      "commit": "b593034755c404977edbf8ea318f71a16e661e67",
+      "release": "v0.24.4",
+      "publishedAt": "2025-07-23T17:28:15Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.5",
+      "commit": "f958f0f473f9b040e638fa1f22a62baf769e0ea1",
+      "release": "v0.24.5",
+      "publishedAt": "2025-07-24T02:47:02Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.6",
+      "commit": "419aef7751d6cca9aba97eb9e29c8d2660193259",
+      "release": "v0.24.6",
+      "publishedAt": "2025-07-24T19:14:29Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.7",
+      "commit": "d010fdbda009e16cb84264bb79ac0c8fc71d65bd",
+      "release": "v0.24.7",
+      "publishedAt": "2025-07-25T03:45:05Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.8",
+      "commit": "932d4f3be2cded197e5ed4712a9e9e35963b86a6",
+      "release": "v0.24.8",
+      "publishedAt": "2025-07-25T23:00:55Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.9",
+      "commit": "19274ac10a604af94d5d769fc57915bea80f8397",
+      "release": "v0.24.9",
+      "publishedAt": "2025-07-26T03:50:24Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.10",
+      "commit": "1cd4fdb75d35c729f2060b64d6c096ea57ed9bf3",
+      "release": "v0.24.10",
+      "publishedAt": "2025-07-26T21:19:26Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.11",
+      "commit": "c1f99c6bacefdccbbc69995d530321edc817555a",
+      "release": "v0.24.11",
+      "publishedAt": "2025-08-01T02:31:33Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.12",
+      "commit": "cf662bc1bc2fc9e1d98d16f2dd03cfd4d402a1dd",
+      "release": "v0.24.12",
+      "publishedAt": "2025-08-02T04:52:47Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.24.13",
+      "commit": "c7fb5790256814340ed0bb590489eb97198b21c3",
+      "release": "v0.24.13",
+      "publishedAt": "2025-08-11T20:17:34Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.0",
+      "commit": "028a44947fa841e3277b11be8cb9789a4f861351",
+      "release": "v0.25.0",
+      "publishedAt": "2025-08-21T02:04:39Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.0-beta1",
+      "commit": "a7ba112309b53d51c456339b40eae8ffdae4d94c",
+      "release": "v0.25.0-beta1",
+      "publishedAt": "2025-08-07T17:51:00Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.25.0-beta2",
+      "commit": "ff0ec79fbd642048000e674a89eef527a1b5b4b5",
+      "release": "v0.25.0-beta2",
+      "publishedAt": "2025-08-12T19:57:19Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.25.0-beta3",
+      "commit": "a5b587b24ac3cb029e7dd5239ed53a050ecfb413",
+      "release": "v0.25.0-beta3",
+      "publishedAt": "2025-08-12T21:28:57Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.25.0-beta4",
+      "commit": "87e3cf7e79939cf7f6b74721789cc29b8223b8c3"
+    },
+    {
+      "tag": "v0.25.0-beta5",
+      "commit": "56c9457421bfae8f0d77e0970e8cf2f05c106857",
+      "release": "v0.25.0-beta5",
+      "publishedAt": "2025-08-13T18:54:49Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.25.0-beta6",
+      "commit": "a3a3093ba6eb94baa647ec4c7ce8f18d01f76615",
+      "release": "v0.25.0-beta6",
+      "publishedAt": "2025-08-14T22:42:00Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.25.0-beta7",
+      "commit": "214c664d8bb4d295587701c00964b31505cb59f9",
+      "release": "v0.25.0-beta7",
+      "publishedAt": "2025-08-15T16:54:14Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.25.0-beta8",
+      "commit": "3b72cb3114d442dd0f9ad9f7a0c0832ae7991df4",
+      "release": "v0.25.0-beta8",
+      "publishedAt": "2025-08-16T01:36:19Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.25.0-beta9",
+      "commit": "92be877c9e6a7446c3108a735a8b68f4c1c4cb6b",
+      "release": "v0.25.0-beta9",
+      "publishedAt": "2025-08-16T02:08:28Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.25.0-beta10",
+      "commit": "950ca055f4e44f32dd25cc909b16a36d9ba18f86",
+      "release": "v0.25.0-beta10",
+      "publishedAt": "2025-08-16T18:55:38Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.25.0-beta11",
+      "commit": "7a36dbfdbf5968d620e78b0377051d795a35e6c1",
+      "release": "v0.25.0-beta11",
+      "publishedAt": "2025-08-16T19:51:28Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.25.0-beta12",
+      "commit": "3e880a34ef550f5afaf306bfe4c44c4ab3caf577",
+      "release": "v0.25.0-beta12",
+      "publishedAt": "2025-08-20T01:57:23Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.1",
+      "commit": "96269eb5795f6356761a440135ac94252594370a",
+      "release": "v0.25.1",
+      "publishedAt": "2025-08-21T17:00:14Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.2",
+      "commit": "3fab7ef81447c0defed637972a7b7c1d011996a8",
+      "release": "v0.25.2",
+      "publishedAt": "2025-08-21T18:56:40Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.3",
+      "commit": "3fc34c931eacc9bf8747794078b4f529c3ea5ba2",
+      "release": "v0.25.3",
+      "publishedAt": "2025-08-21T22:08:50Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.4",
+      "commit": "42f0b5cf69ddffe9e03de0c420cc20c56e7433bb",
+      "release": "v0.25.4",
+      "publishedAt": "2025-08-25T23:52:18Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.5",
+      "commit": "acd65e337130daab669d95527fc7b5a5f672a6a0",
+      "release": "v0.25.5",
+      "publishedAt": "2025-09-01T20:23:47Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.6",
+      "commit": "5699ef1e3911eb7ab7c8103b4f1473b95cab875b",
+      "release": "v0.25.6",
+      "publishedAt": "2025-09-03T22:43:03Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.7",
+      "commit": "5ffb4a41b76a1fd9c783e535ab410d7bcc32475a",
+      "release": "v0.25.7",
+      "publishedAt": "2025-09-10T02:14:51Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.8",
+      "commit": "319508c36084bbae85c4f66b4c24d4d746c047af",
+      "release": "v0.25.8",
+      "publishedAt": "2025-09-10T14:37:37Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.9",
+      "commit": "eec3b0e2bba1a224f353f25264b21cb3fe133cf1",
+      "release": "v0.25.9",
+      "publishedAt": "2025-09-11T21:28:29Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.10",
+      "commit": "e26d164ef015697fb96397cc074aadc3f7f9ce88",
+      "release": "v0.25.10",
+      "publishedAt": "2025-09-12T02:49:20Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.11",
+      "commit": "b46d76932d9cc7013d45142fcdc94eaf9630b71c",
+      "release": "v0.25.11",
+      "publishedAt": "2025-09-12T05:01:55Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.12",
+      "commit": "ec5f95ef22fb0cdcff5b863275f5b15f440292cc",
+      "release": "v0.25.12",
+      "publishedAt": "2025-09-12T05:20:15Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.13",
+      "commit": "272c362182e04ef4164db1ecee4858f87345226d",
+      "release": "v0.25.13",
+      "publishedAt": "2025-09-12T05:28:17Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.14",
+      "commit": "d522c33ba3aa2bfc3e902296b376e45129865988",
+      "release": "v0.25.14",
+      "publishedAt": "2025-09-12T16:01:49Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.15",
+      "commit": "ab6578a6e397e2039c1f58fd707f8a86835eada2",
+      "release": "v0.25.15",
+      "publishedAt": "2025-09-12T17:17:13Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.16",
+      "commit": "25e8ec057972986b7a40e8aa51723465c02e682b",
+      "release": "v0.25.16",
+      "publishedAt": "2025-09-12T17:28:01Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.17",
+      "commit": "34c94d20f7066c94e48b8f5f95b146d05cd9e81d",
+      "release": "v0.25.17",
+      "publishedAt": "2025-09-21T00:18:04Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.18",
+      "commit": "a54af870c237f5943d205c0a7931ff30c6bf20bb",
+      "release": "v0.25.8",
+      "publishedAt": "2025-09-30T20:41:17Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.19",
+      "commit": "a54af870c237f5943d205c0a7931ff30c6bf20bb",
+      "release": "v0.25.19",
+      "publishedAt": "2025-09-30T20:43:26Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.20",
+      "commit": "30856341cdd0c7782a7e19e9ca9996a92a872167",
+      "release": "v0.25.20",
+      "publishedAt": "2025-09-30T22:05:18Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.21",
+      "commit": "bc5f18dee8827906a80883905780a31607bf6b19",
+      "release": "v0.25.21",
+      "publishedAt": "2025-10-01T19:06:06Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.22",
+      "commit": "d55c145298c46b06097438254c2d0aa2f405b188",
+      "release": "v0.25.22",
+      "publishedAt": "2025-10-14T00:33:05Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.25.23",
+      "commit": "f016c3ee9d90f433f8f1dd8e3bf8d224c30d0809",
+      "release": "v0.25.23",
+      "publishedAt": "2025-10-14T02:07:05Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26-beta4",
+      "commit": "b58d140f9458bb34a30d9389f4d4ad8df5bae238",
+      "release": "v0.26.0-beta4",
+      "publishedAt": "2025-10-14T03:22:41Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.26.0",
+      "commit": "bce27f1a6b666ce88c5ed118889fdc04dd5e07bb",
+      "release": "v0.26.0",
+      "publishedAt": "2025-10-14T21:31:30Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.0-beta1",
+      "commit": "fa9259b1fc58a5e22bde4dbd783cbef6d6767c12",
+      "release": "v0.26.0-beta1",
+      "publishedAt": "2025-10-04T03:28:27Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.0-beta2",
+      "commit": "fd6b0ee062e2eea6c495616c6e31bc52067380c7",
+      "release": "v0.26.0-beta2",
+      "publishedAt": "2025-10-04T21:15:20Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.0-beta3",
+      "commit": "136cfa1316dd584bece48f7ad9f8f17e8603f1c7",
+      "release": "v0.26.0-beta3",
+      "publishedAt": "2025-10-12T02:36:45Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.26.0-beta4",
+      "commit": "69fc14f1fd4d1ad3c6ca81341c24b26a2b95f90f",
+      "release": "v0.26.0-beta4",
+      "publishedAt": "2025-10-14T18:23:26Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.26.1",
+      "commit": "090b0756b7a36bb0ec796b1093a94c9700a1ec33",
+      "release": "v0.26.1",
+      "publishedAt": "2025-10-14T23:12:06Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.2",
+      "commit": "5579fcf91b31ca5eb3243fe484d552193f95b21e",
+      "release": "v0.26.2",
+      "publishedAt": "2025-10-15T01:02:43Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.3",
+      "commit": "9ab35a04365f8381b20759a66417b4c366264caf",
+      "release": "v0.26.3",
+      "publishedAt": "2025-10-15T02:07:00Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.4",
+      "commit": "349e7acb616df325461a9a2970583bfc2361d445",
+      "release": "v0.26.4",
+      "publishedAt": "2025-10-15T03:09:03Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.5",
+      "commit": "2ad9c6f302a2993f89bce7d6b02d1237de844122",
+      "release": "v0.26.5",
+      "publishedAt": "2025-10-15T04:52:20Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.6",
+      "commit": "f552b006613c2dee52209801fe2875c64923fcc8",
+      "release": "v0.26.6",
+      "publishedAt": "2025-10-15T16:47:37Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.7",
+      "commit": "4c9fcdedf448f2dc0ca85297f4cb046e578cd574",
+      "release": "v0.26.7",
+      "publishedAt": "2025-10-23T22:08:13Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.8",
+      "commit": "6b696685b594baf640523589eb4cf0ae0b134c12",
+      "release": "v0.26.8",
+      "publishedAt": "2025-10-26T20:05:30Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.9",
+      "commit": "0a2b6ed9a6a9b112ea9fce0b442613ac6644c6bd",
+      "release": "v0.26.9",
+      "publishedAt": "2025-10-26T20:44:23Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.10",
+      "commit": "3fd38e730604d119d59e7305e8e0896ce84c8da9",
+      "release": "v0.26.10",
+      "publishedAt": "2025-10-28T17:16:28Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.11",
+      "commit": "4f00c4a12cb73c62b19e5c8dd255f2734d352b1a",
+      "release": "v0.26.11",
+      "publishedAt": "2025-10-28T21:06:37Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.12",
+      "commit": "1165126a6590942effe426727c0a2c6c3c8d34b3",
+      "release": "v0.26.12",
+      "publishedAt": "2025-10-31T02:32:53Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.13",
+      "commit": "6fd1576d7b383e615ecd909ec9cf48d9b07b58c6",
+      "release": "v0.26.13",
+      "publishedAt": "2025-10-31T03:16:25Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.14",
+      "commit": "822d08bb7cc4d14c75bc0882e326b2a07b10de75",
+      "release": "v0.26.14",
+      "publishedAt": "2025-11-05T02:27:36Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.15",
+      "commit": "1b113873d60ca15a5190196c9d51a10185131990",
+      "release": "v0.26.15",
+      "publishedAt": "2025-11-05T17:00:26Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.16",
+      "commit": "82ff4e43c1e18c02eef339ef9bd53ef9b70a9420",
+      "release": "v0.26.16",
+      "publishedAt": "2025-11-06T23:37:37Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.17",
+      "commit": "824e1d61f5a4c507f43b4bfdaa9ec88a6adb9f10",
+      "release": "v0.26.17",
+      "publishedAt": "2025-11-15T03:16:30Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.26.18",
+      "commit": "1aaf7bd2c50d27f04e335813210a96dd25fbee7c",
+      "release": "v0.26.18",
+      "publishedAt": "2025-11-16T21:34:13Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.0",
+      "commit": "5fbdea3c3965a2a8263093be22035aca02058f0e",
+      "release": "v0.27.0",
+      "publishedAt": "2025-11-22T20:27:40Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.0-beta1",
+      "commit": "984030675327043235ab7f1e0d724a09010fc1de",
+      "release": "v0.27.0-beta1",
+      "publishedAt": "2025-11-19T20:16:57Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.0-beta2",
+      "commit": "599342995c1c8d4b117e874f5caa47160c20bac2",
+      "release": "v0.27.0-beta2",
+      "publishedAt": "2025-11-20T17:50:47Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.0-beta3",
+      "commit": "26b965468f0427c7d575b94182e9b652657fbb7b",
+      "release": "v0.27.0-beta3",
+      "publishedAt": "2025-11-21T19:09:47Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.0-beta4",
+      "commit": "26b965468f0427c7d575b94182e9b652657fbb7b",
+      "release": "v0.27.0-beta4",
+      "publishedAt": "2025-11-21T19:16:17Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.0-beta5",
+      "commit": "26b965468f0427c7d575b94182e9b652657fbb7b",
+      "release": "v0.27.0-beta5",
+      "publishedAt": "2025-11-21T19:22:29Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.0-beta6",
+      "commit": "92372b770b42d9d1b5b4cde01dedfb39ac7f0ed3",
+      "release": "v0.27.0-beta6",
+      "publishedAt": "2025-11-21T22:21:59Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.0-beta7",
+      "commit": "92372b770b42d9d1b5b4cde01dedfb39ac7f0ed3",
+      "release": "v0.27.0-beta7",
+      "publishedAt": "2025-11-21T22:52:03Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.1",
+      "commit": "d88a6ba88753413f03665ed055dbf58fdd7efde3",
+      "release": "v0.27.1",
+      "publishedAt": "2025-11-23T20:40:21Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.2",
+      "commit": "2b606f280b86933338904dc0b7b6142afae44dbd",
+      "release": "v0.27.2",
+      "publishedAt": "2025-12-02T22:35:03Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.3",
+      "commit": "cb4cf091ffd0b4a462770d22ad6773e3533c3ede",
+      "release": "v0.27.3",
+      "publishedAt": "2025-12-06T22:30:47Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.4",
+      "commit": "335a371fdbfc1fa5b85cc93482f8207da123b3be",
+      "release": "v0.27.4",
+      "publishedAt": "2025-12-09T00:44:36Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.5",
+      "commit": "afa3e70b623188b4b42ed2ae7378f2c09bc35040",
+      "release": "v0.27.5",
+      "publishedAt": "2025-12-09T02:10:09Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.6",
+      "commit": "50fe3581cc0a16438ff59ea43629ab1464117c40",
+      "release": "v0.27.6",
+      "publishedAt": "2025-12-09T15:56:43Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.7",
+      "commit": "ef0aff12e2fc9553e6951d441f756bf029f9993a",
+      "release": "v0.27.7",
+      "publishedAt": "2025-12-12T00:34:57Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.8",
+      "commit": "dab04eddb4659813a5d5159792a760251089c850",
+      "release": "v0.27.8",
+      "publishedAt": "2025-12-12T04:02:50Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.9",
+      "commit": "b832da308aacef36ec0e52f4d8e14383aba8d3ea",
+      "release": "v0.27.9",
+      "publishedAt": "2025-12-12T17:53:31Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.27.10",
+      "commit": "2e52c0aa41933deb817337620b46e63dd69d3236",
+      "release": "v0.27.10",
+      "publishedAt": "2025-12-12T18:26:53Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.28.0",
+      "commit": "f4ed2a932fa02ab761a3e1b8d4d86516833ef0b1",
+      "release": "v0.28.0",
+      "publishedAt": "2025-12-18T19:12:50Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.28.0-beta-v1",
+      "commit": "9edf0349cb54db84d81f229091870242fabadce3",
+      "release": "v0.28.0-beta-v1",
+      "publishedAt": "2025-12-16T23:15:54Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.28.0-beta-v2",
+      "commit": "a7b8a1292d2695463d88e9e14ed624bb6675ee41",
+      "release": "v0.28.0-beta-v2",
+      "publishedAt": "2025-12-17T16:54:23Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.28.0-beta-v3",
+      "commit": "809ab8a0e3d2b39e0134db9d4fa331683dc4cf48",
+      "release": "v0.28.0-beta-v3",
+      "publishedAt": "2025-12-17T17:28:18Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.28.1",
+      "commit": "a810e0ad346dd71c964e7a99e92c93aebe0a33b2",
+      "release": "v0.28.1",
+      "publishedAt": "2025-12-23T18:44:02Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.28.2",
+      "commit": "671c9ea4ac9d11f7e562f7ce44b62d88de55f132",
+      "release": "v0.28.2",
+      "publishedAt": "2025-12-26T04:29:04Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.28.3",
+      "commit": "ec694593a64f6a3d810354dfa920dbb3268aa54b",
+      "release": "v0.28.3",
+      "publishedAt": "2025-12-31T23:50:55Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.28.4",
+      "commit": "793efe4dd1bada597ed201059cfe27d21660f0c2",
+      "release": "v0.28.4",
+      "publishedAt": "2026-01-02T00:34:10Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.28.5",
+      "commit": "e0ecad9cb83ec73b0ad06411ad855710bc4a521c",
+      "release": "v0.28.5",
+      "publishedAt": "2026-01-06T17:52:54Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.28.6",
+      "commit": "bd26230b5c60c55a30d983c11868a5a1447443bc",
+      "release": "v0.28.6",
+      "publishedAt": "2026-01-07T19:36:58Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.28.7",
+      "commit": "d93b71da947596a4fe3887c57b81b2e48a58dc54",
+      "release": "v0.28.7",
+      "publishedAt": "2026-01-08T03:16:55Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.0",
+      "commit": "ac56fccd8e17009d6a6e45eb7610be2d08b357d9",
+      "release": "v0.29.0",
+      "publishedAt": "2026-01-19T18:26:24Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.0-beta1",
+      "commit": "e24628987635b3138238826bdd66aad06fd2597e",
+      "release": "v0.29.0-beta1",
+      "publishedAt": "2026-01-13T04:57:03Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.0-beta2",
+      "commit": "24774b4804542581606acd9725bbf43ae7d32186",
+      "release": "v0.29.0-beta2",
+      "publishedAt": "2026-01-14T04:37:31Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.0-beta3",
+      "commit": "9cd87f8906f3e633111ed98786ee2787e2c4b865",
+      "release": "v0.29.0-beta3",
+      "publishedAt": "2026-01-16T02:43:23Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.0-beta4",
+      "commit": "c6021ab38e9fe374548b7f7c7430e70705c1af9b",
+      "release": "v0.29.0-beta4",
+      "publishedAt": "2026-01-17T03:10:13Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.1",
+      "commit": "f6454963b215e46b69456307425bbe0629d7fd3a",
+      "release": "v0.29.1",
+      "publishedAt": "2026-01-20T03:34:33Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.2",
+      "commit": "776c644a84ce91019c10e090de56f0b20285d8a3",
+      "release": "v0.29.2",
+      "publishedAt": "2026-01-20T14:32:00Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.3",
+      "commit": "e9e2f06d69c6ca5a3d4e33b147a67434d537095d",
+      "release": "v0.29.3",
+      "publishedAt": "2026-01-20T19:08:58Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.4",
+      "commit": "87dab71e42b7309daa99c65314978a8f03cd5c0d",
+      "release": "v0.29.4",
+      "publishedAt": "2026-01-25T00:08:40Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.5",
+      "commit": "2984bec4d1b66db9d07fbe983ea8d961690389c8",
+      "release": "v0.29.5",
+      "publishedAt": "2026-01-26T21:55:37Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.6",
+      "commit": "a0ec1dd6467ac3d5b321567950c1a86e43605902",
+      "release": "v0.29.6",
+      "publishedAt": "2026-01-28T19:32:54Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.7",
+      "commit": "dec926c54c758defa3d879dc9d6dfa7bfbedbfb3",
+      "release": "v0.29.7",
+      "publishedAt": "2026-01-28T20:15:03Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.8",
+      "commit": "936b689769c58421416fc9ab730717fc0552f1ba",
+      "release": "v0.29.8",
+      "publishedAt": "2026-01-28T21:08:54Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.9",
+      "commit": "80c8ddda0fa106da7cf1ea573fe7da0fce665ec2",
+      "release": "v0.29.9",
+      "publishedAt": "2026-01-29T00:11:40Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.10",
+      "commit": "1eed561be5bcd20cc8155505fea7758414f5edf5",
+      "release": "v0.29.10",
+      "publishedAt": "2026-01-29T03:44:22Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.11",
+      "commit": "6c2e0d1528b83f8e9ef014543fc35de619fabacc",
+      "release": "v0.29.11",
+      "publishedAt": "2026-01-30T23:32:37Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.12",
+      "commit": "106938c395bb7241cda8dc9157aafe6041a21001",
+      "release": "v0.29.12",
+      "publishedAt": "2026-02-01T23:20:00Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.13",
+      "commit": "d358ef79de8b4aa39ad42875a6d6e5efd11444a4",
+      "release": "v0.29.13",
+      "publishedAt": "2026-02-04T03:53:51Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.14",
+      "commit": "b55f7dadbbcb7a16696e47e0fa45e8705f516889",
+      "release": "v0.29.14",
+      "publishedAt": "2026-02-05T03:54:27Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.15",
+      "commit": "97d0a05d58e926e3de4ba46d8dd14a04d60d6698",
+      "release": "v0.29.15",
+      "publishedAt": "2026-02-12T18:06:34Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.16",
+      "commit": "a2a8035b1de16120bcc5d26d1e35a5cb43f20d41",
+      "release": "v0.29.16",
+      "publishedAt": "2026-02-14T04:01:17Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.17",
+      "commit": "7f03072e9bf9ed40b6f619e52b6aeb47c10a251b",
+      "release": "v0.29.17",
+      "publishedAt": "2026-02-24T21:49:06Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.18",
+      "commit": "1f05e2227767b820c76f3f8456e03a91fc7ee2f6",
+      "release": "v0.29.18",
+      "publishedAt": "2026-02-26T23:06:49Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.19",
+      "commit": "40a7b49b8953911c5dd158bdabe21e6f60958f9d",
+      "release": "v0.29.19",
+      "publishedAt": "2026-03-03T22:02:04Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.20",
+      "commit": "55c5c260df18817e28ea069a7894ef41898a796a",
+      "release": "v0.29.20",
+      "publishedAt": "2026-03-04T03:30:53Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.29.21",
+      "commit": "2f7b41c53d0c33d0686b4e7ad7482004f8acfcec",
+      "release": "v0.29.21",
+      "publishedAt": "2026-03-10T00:35:34Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.0",
+      "commit": "4cfefdfb0227be1fb70caa7af5b93a5dae421396",
+      "release": "v0.30.0",
+      "publishedAt": "2026-03-12T04:31:54Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.0-beta1",
+      "commit": "339ace0bd677e96b7080c7b7c3758b95b00acf2f",
+      "release": "v0.30.0-beta1",
+      "publishedAt": "2026-02-24T14:41:51Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.0-beta2",
+      "commit": "df5fad1a1f6da340dd3218a62e6e341767a462f4",
+      "release": "v0.30.0-beta2",
+      "publishedAt": "2026-03-09T16:46:51Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.0-beta3",
+      "commit": "08836e2a5793ff98954821db5cd48eb15cbbfec0",
+      "release": "v0.30.0-beta3",
+      "publishedAt": "2026-03-10T02:31:09Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.0-beta4",
+      "commit": "e922d336a1a39dee683f0a6dbf50bf020e073a7e",
+      "release": "v0.30.0-beta4",
+      "publishedAt": "2026-03-11T17:07:49Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.0-beta5",
+      "commit": "741a38c62b296307e9f3704b5c42c84d71ed6ed9",
+      "release": "v0.30.0-beta5",
+      "publishedAt": "2026-03-11T23:26:34Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.1",
+      "commit": "ebe7f76cd312b11d4b4154000ed1a058304a8978",
+      "release": "v0.30.1",
+      "publishedAt": "2026-03-12T18:37:07Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.2",
+      "commit": "f2a7493bbfeae8e4aa1c5529bd5747365f9d3832",
+      "release": "v0.30.2",
+      "publishedAt": "2026-03-13T19:33:14Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.3",
+      "commit": "d4321ba81f104b2e29e6c01c39802081e22046c1",
+      "release": "v0.30.3",
+      "publishedAt": "2026-03-14T01:33:34Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.4",
+      "commit": "2741e315e084cdcf2347d157e9b7d82cb271533e",
+      "release": "v0.30.4",
+      "publishedAt": "2026-03-14T01:45:32Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.5",
+      "commit": "4b33f3749d648e8f0f0e00bc9cc4704437d27e2d",
+      "release": "v0.30.5",
+      "publishedAt": "2026-03-14T02:37:05Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.6",
+      "commit": "5fb7f75f3d5bf138a4bfcdf8202a662c166f49a8",
+      "release": "v0.30.6",
+      "publishedAt": "2026-03-14T04:16:34Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.7",
+      "commit": "da6969e7266c5c71f20a4b8d0e36db2791df32f8",
+      "release": "v0.30.7",
+      "publishedAt": "2026-03-14T06:18:22Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.8",
+      "commit": "87d1b4d4734f78e696557c934fd5e52058337e8a",
+      "release": "v0.30.8",
+      "publishedAt": "2026-03-15T02:49:37Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.9",
+      "commit": "90822fc522517781bbfe6f184d8d373f5d8af351",
+      "release": "v0.30.9",
+      "publishedAt": "2026-03-16T02:14:07Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.10",
+      "commit": "dd2c239aa1665c46731c964cea53af61448bf8fe",
+      "release": "v0.30.10",
+      "publishedAt": "2026-03-17T03:48:20Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.11",
+      "commit": "3e7088cb2a2b52a78b5e1e316746edf949cc67d9",
+      "release": "v0.30.11",
+      "publishedAt": "2026-03-18T02:23:47Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.12",
+      "commit": "c5dad1f850551af8adc4bc665a07f7aef38bd442",
+      "release": "v0.30.12",
+      "publishedAt": "2026-03-19T02:59:45Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.13",
+      "commit": "481d0fa3a176c1b3a0d6b0086ec6f99530efadcb",
+      "release": "v0.30.13",
+      "publishedAt": "2026-03-21T19:28:33Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.14",
+      "commit": "dbba1dccb5e3b89dc539e02020e46f1fe4176db8",
+      "release": "v0.30.14",
+      "publishedAt": "2026-03-24T22:22:05Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.15",
+      "commit": "d809c25d1cddfd584a27e797ad5502e4016c5840",
+      "release": "v0.30.15",
+      "publishedAt": "2026-03-24T23:18:13Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.16",
+      "commit": "73016bb56bcc2bc5b0df250e7e4ca06d7ad41e6d",
+      "release": "v0.30.16",
+      "publishedAt": "2026-03-27T20:05:38Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.17",
+      "commit": "3876967f21e2a71682f3ca5596401abdc8e97983",
+      "release": "v0.30.17",
+      "publishedAt": "2026-03-30T20:05:03Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.18",
+      "commit": "e7b431771888a7f7360567bdb905ad37b89e9c63",
+      "release": "v0.30.18",
+      "publishedAt": "2026-03-30T23:48:50Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.19",
+      "commit": "0a7014d46aca77eafab15c50c823e7e5388b2b50",
+      "release": "v0.30.19",
+      "publishedAt": "2026-03-31T04:28:35Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.20",
+      "commit": "05f0ae6731f332eb9a34abe9603d3dbbebedb0fa",
+      "release": "v0.30.20",
+      "publishedAt": "2026-04-01T03:15:19Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.21",
+      "commit": "b9355b7cbf632f527045ff1d57a913a08794a2d8",
+      "release": "v0.30.21",
+      "publishedAt": "2026-04-01T04:51:09Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.22",
+      "commit": "f2507c38979cdfb98ca985fee0ebb7f9f65099aa",
+      "release": "v0.30.22",
+      "publishedAt": "2026-04-01T04:56:31Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.23",
+      "commit": "930ff9f673d57946cd2608f419813d4ec69c5df2",
+      "release": "v0.30.23",
+      "publishedAt": "2026-04-02T03:10:20Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.24",
+      "commit": "724d6390116c1a8184ffe406ce7cc079818c612d",
+      "release": "v0.30.24",
+      "publishedAt": "2026-04-02T21:46:53Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.25",
+      "commit": "592dadf80df68bff0240e5f06f1a0aaccc182d52",
+      "release": "v0.30.25",
+      "publishedAt": "2026-04-06T23:47:01Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.26",
+      "commit": "b32b81c86c9e15150e5db05a5a1cf62441a29ce0",
+      "release": "v0.30.26",
+      "publishedAt": "2026-04-16T19:40:56Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.27",
+      "commit": "1509bc9f13c96ee6605116766c42a99e673fab02",
+      "release": "v0.30.27",
+      "publishedAt": "2026-04-17T15:14:26Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.30.28",
+      "commit": "de54f7c1a16118b59504aeb64cb0eb98dcb3a909",
+      "release": "v0.30.28",
+      "publishedAt": "2026-04-22T00:40:42Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.0",
+      "commit": "5d6c48ebf23f790b558e6ddb388f85a8b0c3c62f",
+      "release": "v0.31.0",
+      "publishedAt": "2026-05-03T15:56:04Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.0-beta1",
+      "commit": "22dbc4fbb83b895504713ccfe20c352df0a54584",
+      "release": "v0.31.0-beta1",
+      "publishedAt": "2026-05-02T15:49:30Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.0-beta2",
+      "commit": "819edb21bb71564d2febdd669f1ac140f8758e5c",
+      "release": "v0.31.0-beta2",
+      "publishedAt": "2026-05-02T19:48:44Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.0-test",
+      "commit": "4cd6f50c03ac38a829773ca6ef3012e36a695e44",
+      "release": "v0.31.0-test",
+      "publishedAt": "2026-05-03T15:40:32Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.1",
+      "commit": "ac679b68c5a8d80074beffceca25fe1620df3b18",
+      "release": "v0.31.1",
+      "publishedAt": "2026-05-03T16:44:58Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.2",
+      "commit": "3a24383e88a1f0bd70d946e7ebd117bc01b8aee4",
+      "release": "v0.31.2",
+      "publishedAt": "2026-05-03T20:34:06Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.3",
+      "commit": "257fb9b38ec252046454162c080586eaeb9efedc",
+      "release": "v0.31.3",
+      "publishedAt": "2026-05-04T00:52:04Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.4",
+      "commit": "46266c28febacd1a7f28a22d93a17155ed9a1e07",
+      "release": "v0.31.4",
+      "publishedAt": "2026-05-04T01:28:47Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.5",
+      "commit": "c63d3f8a2363053e514dc9e06c88f78659c99fad",
+      "release": "v0.31.5",
+      "publishedAt": "2026-05-04T01:56:50Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.6",
+      "commit": "853216f9659c89f833a2719f2df0dbaa915732da",
+      "release": "v0.31.6",
+      "publishedAt": "2026-05-04T03:36:03Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.7",
+      "commit": "94205426e75405a2f2cb09a3277ecd8e917f4eb5",
+      "release": "v0.31.7",
+      "publishedAt": "2026-05-04T19:00:12Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.8",
+      "commit": "ffbe48ad106bb5f0f29115ff99f37a2a17c83d7e",
+      "release": "v0.31.8",
+      "publishedAt": "2026-05-05T00:38:38Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.9",
+      "commit": "af5249655c56235b15f1e6e133f2b67e441f5b4d",
+      "release": "v0.31.9",
+      "publishedAt": "2026-05-05T19:24:28Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.10",
+      "commit": "a3f695ee54b514d7583f108daa17ca1ed0f725f2",
+      "release": "v0.31.10",
+      "publishedAt": "2026-05-09T01:06:08Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.11",
+      "commit": "96e8f5cccd9f1f53245f5a90e75d877708b42af4",
+      "release": "v0.31.11",
+      "publishedAt": "2026-05-11T12:18:29Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.12",
+      "commit": "aeb8d60224e3eb72fdbae0fdf91ebb8a9affe77d",
+      "release": "v0.31.12",
+      "publishedAt": "2026-05-12T14:53:05Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.31.12-beta",
+      "commit": "14f2e36d15b1600a819e309d872c0414a7e106b0",
+      "release": "v0.31.12-beta",
+      "publishedAt": "2026-05-24T01:12:31Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.0",
+      "commit": "661d96ba280f094e83a412fa825f20bc9c3e0b7b",
+      "release": "v0.32.0",
+      "publishedAt": "2026-06-17T17:40:04Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.0-beta1",
+      "commit": "26d8a314aec49ed6bae9be32a1fb21ba57f7aa89",
+      "release": "v0.32.0 Beta 1",
+      "publishedAt": "2026-06-08T17:20:16Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.32.0-beta2",
+      "commit": "65e99b25e71263e3520bc836cd921e336137599e",
+      "release": "v0.32.0 beta 2",
+      "publishedAt": "2026-06-09T01:35:43Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.0-beta3",
+      "commit": "f17ca9bd655152624b6a43c4a304a46d4685a4d7",
+      "release": "v0.32.0 beta 3",
+      "publishedAt": "2026-06-10T17:41:02Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.0-beta4",
+      "commit": "d96c055df17c74cbd863d50c03bcd84a5a264e1a",
+      "release": "v0.32.0 beta 4",
+      "publishedAt": "2026-06-12T17:16:33Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.0-beta5",
+      "commit": "5be72db060fc42ae992ff0a66cee8dee804deaea",
+      "release": "v0.32.0 beta 5",
+      "publishedAt": "2026-06-15T17:25:50Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.32.0-beta6",
+      "commit": "305534cc6579903c0bb98fb49f55f830ab2f5f3e",
+      "release": "v0.32.0 Beta 6",
+      "publishedAt": "2026-06-17T16:07:30Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.32.0-test-release",
+      "commit": "6ed1483127be2eba5afb6250f50b8c541c0f58cd",
+      "release": "v32-test-release",
+      "publishedAt": "2026-05-29T19:56:56Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.0-test-release2",
+      "commit": "6ed1483127be2eba5afb6250f50b8c541c0f58cd",
+      "release": "v0.32.0-test-release2",
+      "publishedAt": "2026-05-29T20:08:16Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.0-test-release3",
+      "commit": "326b882cf27a3f445f625aee773af41769b32e36",
+      "release": "v0.32.0-test-release3",
+      "publishedAt": "2026-05-29T20:24:20Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.1",
+      "commit": "c9fe710700032a38a8632aa5416bab73f6a18687",
+      "release": "v0.32.1",
+      "publishedAt": "2026-06-18T03:12:19Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.2",
+      "commit": "d7b781f155dc3a2ac2b8729cc9b338f63fcdce1d",
+      "release": "v0.32.2",
+      "publishedAt": "2026-06-18T22:34:56Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.3",
+      "commit": "bb2f2f01ee88a96e1da071797180b5b0786bebdb",
+      "release": "v0.32.3",
+      "publishedAt": "2026-06-22T20:29:05Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.4",
+      "commit": "b22f422728f35127e5596c4b58ce193a100cc5ba",
+      "release": "v0.32.4",
+      "publishedAt": "2026-06-25T18:44:43Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.5",
+      "commit": "0c4c7d7993c91bd058af2790c5b9f7b48fa8e90b",
+      "release": "v0.32.5",
+      "publishedAt": "2026-06-27T14:32:02Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.6",
+      "commit": "580460c9692aea2bdc1dce97eba1bbee378e270d",
+      "release": "v0.32.6",
+      "publishedAt": "2026-07-01T21:29:07Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.7",
+      "commit": "53e1a5b03e35c27a3130c1c534f9416b8d6c724f",
+      "release": "v0.32.7",
+      "publishedAt": "2026-07-04T01:30:15Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.8",
+      "commit": "3687eee03bec116b7d19f470bffdd62648180372",
+      "release": "v0.32.8",
+      "publishedAt": "2026-07-09T17:17:02Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.9",
+      "commit": "dcc18d5231af6253b0e991bf04a4c764982fe262",
+      "release": "v0.32.9",
+      "publishedAt": "2026-07-10T19:29:56Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.10",
+      "commit": "16be9d7c15d7abc115691def3a0b2aa559664705",
+      "release": "v0.32.10",
+      "publishedAt": "2026-07-16T17:43:19Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.11",
+      "commit": "e3676439d2165b32a06c219127f68f8d95501fdf",
+      "release": "v0.32.11",
+      "publishedAt": "2026-07-16T22:21:20Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.12",
+      "commit": "fe5d7708e03ac08c1a62c2eb694e58d564f86ab4",
+      "release": "v0.32.12",
+      "publishedAt": "2026-07-18T02:59:38Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.13",
+      "commit": "b716adb7e2f1396e8b5ae80730ac052e6f5638ce",
+      "release": "v0.32.13",
+      "publishedAt": "2026-07-18T21:15:11Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.14",
+      "commit": "f0da41820727cfccc27320d7eb97fbd188488e47",
+      "release": "v0.32.14",
+      "publishedAt": "2026-07-21T16:25:36Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.15",
+      "commit": "7d1c2edfb68e6d4ce6575eea0270f87832a17eda",
+      "release": "v0.32.15",
+      "publishedAt": "2026-07-23T20:20:15Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.16",
+      "commit": "efa4dadeb6f66fd37be68202fc4dc1d58740ce5e",
+      "release": "v0.32.16",
+      "publishedAt": "2026-07-24T03:05:19Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.17",
+      "commit": "dd1277e245b532bf0a41ab12618489d0f6749e31",
+      "release": "v0.32.17",
+      "publishedAt": "2026-07-25T02:12:11Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.32.18",
+      "commit": "decf8ce355184fd9a612dea66c98ece96afb3ea4",
+      "release": "v0.32.18",
+      "publishedAt": "2026-07-25T17:42:54Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.0",
+      "commit": "7a7ca5be8ff8af4403595e4766b2669ab8124407",
+      "release": "v0.33.0",
+      "publishedAt": "2026-08-03T17:19:03Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.0-beta1",
+      "commit": "3fa1a8e0f1996c9efe786a62b5ff97a4d87779cd",
+      "release": "v0.33.0-beta1",
+      "publishedAt": "2026-07-31T17:49:23Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.1",
+      "commit": "dcbfdbbdc91431a8442fb9e9cccd35f832acc82f",
+      "release": "v0.33.1",
+      "publishedAt": "2026-08-03T21:39:35Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.2",
+      "commit": "e9e10703e8188f2a34defdeda9598778a934094a",
+      "release": "v0.33.2",
+      "publishedAt": "2026-08-07T18:53:39Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.3",
+      "commit": "ad765842bac44be72a8dc91a9e23369f8fa57744",
+      "release": "v0.33.3",
+      "publishedAt": "2026-08-11T02:46:34Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.4",
+      "commit": "20c813f06a403da294760fc6089b222179b6a66b",
+      "release": "v0.33.4",
+      "publishedAt": "2026-08-11T17:25:41Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.5",
+      "commit": "87f1a5278c8e1409ce0cdcf183d30a6d806364d2",
+      "release": "v0.33.5",
+      "publishedAt": "2026-08-15T02:24:47Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.6",
+      "commit": "bebc953804e5ef2834642a21bb602eb9014a3a12",
+      "release": "v0.33.6",
+      "publishedAt": "2026-08-19T18:14:29Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.7",
+      "commit": "2d5baafdd0cc3f38ee1805d07ef15c1bc5bce09b",
+      "release": "v0.33.7",
+      "publishedAt": "2026-08-21T23:55:28Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.8",
+      "commit": "d53d6c339fefe0291782e1530242a771a44c9e91",
+      "release": "v0.33.8",
+      "publishedAt": "2026-08-22T10:04:42Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.9",
+      "commit": "3229956f09a0307c7ed1d31e07aed9a9f9356cbd",
+      "release": "v0.33.9",
+      "publishedAt": "2026-08-23T01:35:11Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.10",
+      "commit": "90513c0bffeb8e74a83e76c7a99e3b136f433f87",
+      "release": "v0.33.10",
+      "publishedAt": "2026-08-24T10:56:21Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.11",
+      "commit": "0cb90ccb74787e8384f030517423826fe9f607a9",
+      "release": "v0.33.11",
+      "publishedAt": "2026-08-24T22:07:54Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.12",
+      "commit": "88cc95d8b6d74d951546da341be809bfb3cab960",
+      "release": "v0.33.12",
+      "publishedAt": "2026-08-28T01:59:53Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.13",
+      "commit": "8b45be57542f5f8cce8380c4a75d816674a1dabe",
+      "release": "v0.33.13",
+      "publishedAt": "2026-09-03T18:26:19Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.33.14",
+      "commit": "577819ba0e1e13ecdbc8dede2ba33de542c88a67",
+      "release": "v0.33.14",
+      "publishedAt": "2026-09-04T18:30:43Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.0",
+      "commit": "1e973bb534b8b37d8d30c80ab27ad1391a7b82da",
+      "release": "v0.34.0",
+      "publishedAt": "2026-09-14T17:36:19Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.0-beta1",
+      "commit": "5f6c8fad19ab2e7ab5edfc91c9edc8b685f4c293",
+      "release": "v0.34.0-beta1",
+      "publishedAt": "2026-09-10T17:52:54Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.0-beta2",
+      "commit": "1b0c0bc9288e5ad5c53331a971dbde36dd332a5c",
+      "release": "v0.34.0-beta2",
+      "publishedAt": "2026-09-11T17:55:59Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.0-test-release",
+      "commit": "115da032763480c119f3b120c8ecd6b9a378c628",
+      "release": "v0.34.0-test-release",
+      "publishedAt": "2026-08-26T23:01:48Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.1",
+      "commit": "a33efb780c4daf7cfb703bb3e8c7ce5d3f014325",
+      "release": "v0.34.1",
+      "publishedAt": "2026-09-14T19:41:16Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.2",
+      "commit": "8ab4aa2f57859a596acc0daeb5b26524c564e997",
+      "release": "v0.34.2",
+      "publishedAt": "2026-09-15T18:14:08Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.3",
+      "commit": "222e4078982e6c21c620a69c82de0392c17385bf",
+      "release": "v0.34.3",
+      "publishedAt": "2026-09-15T22:42:47Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.4",
+      "commit": "129cfcb1c3e7986de1a8007a024905bbadb36526",
+      "release": "v0.34.4",
+      "publishedAt": "2026-09-16T13:39:51Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.5",
+      "commit": "adfffd3ab6501d2e915d1d4c6855252ba46f0ff8",
+      "release": "v0.34.5",
+      "publishedAt": "2026-09-16T17:46:02Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.6",
+      "commit": "d61ebe39f96fe52d2dc3cb6130bd7a1372ebba38",
+      "release": "v0.34.6",
+      "publishedAt": "2026-09-16T23:15:35Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.7",
+      "commit": "27611ec0b209b1b758b99617a297ee8b37ef7a03",
+      "release": "v0.34.7",
+      "publishedAt": "2026-09-17T01:31:43Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.8",
+      "commit": "ece79bfd33483c139469faa0553154e3a229e069",
+      "release": "v0.34.8",
+      "publishedAt": "2026-09-17T11:54:15Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.9",
+      "commit": "fb07e61a9161b3b8e0991c6dc0e0ef6406f653e3",
+      "release": "v0.34.9",
+      "publishedAt": "2026-09-17T20:51:00Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.10",
+      "commit": "2be7dfe239ea26d01f566910fb6f50b059c89e8a",
+      "release": "v0.34.10",
+      "publishedAt": "2026-09-17T23:29:34Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.11",
+      "commit": "82e5fce9502b99516b5b4b8f06fc0b88823a0cbc",
+      "release": "v0.34.11",
+      "publishedAt": "2026-09-18T20:51:48Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.12",
+      "commit": "7c27263390d8f1976566e5c5ad9adf6fcad311b6",
+      "release": "v0.34.12",
+      "publishedAt": "2026-09-21T01:42:15Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.13",
+      "commit": "cfa6c47a1a58cdc5f9a779980c2896d92dcb8f8c",
+      "release": "v0.34.13",
+      "publishedAt": "2026-09-22T03:05:16Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.14",
+      "commit": "e910d727d2dd30ca55fa0f33a38a58458ec74546",
+      "release": "v0.34.14",
+      "publishedAt": "2026-09-22T16:01:07Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.15",
+      "commit": "4606060a92c25ebb72e4918f694c5e3488cd34c1",
+      "release": "v0.34.15",
+      "publishedAt": "2026-09-22T18:04:49Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.16",
+      "commit": "a76a11b837e80b6209bc234f9c3b20c5f4c0c738",
+      "release": "v0.34.16",
+      "publishedAt": "2026-09-23T03:03:28Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.17",
+      "commit": "59da4bc1bfaacaad02d782b988fd3e228037aff7",
+      "release": "v0.34.17",
+      "publishedAt": "2026-09-23T15:50:08Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.18",
+      "commit": "824d1412be580da8a1309010d00f984483ad2c31",
+      "release": "v0.34.18",
+      "publishedAt": "2026-09-24T23:31:25Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.19",
+      "commit": "a188868bc16c25caa2d3b5b5cb4b929663f7b5ad",
+      "release": "v0.34.19",
+      "publishedAt": "2026-09-25T23:29:32Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.20",
+      "commit": "feba4a51c33475a184d9c42e35cc5e55829ee3ca",
+      "release": "v0.34.20",
+      "publishedAt": "2026-09-26T15:31:46Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.21",
+      "commit": "d7075bface21e6835fadb7a0d0025455f8bc358a",
+      "release": "v0.34.21",
+      "publishedAt": "2026-09-30T00:25:50Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.22",
+      "commit": "4e837520e886b255b1b020e9c89639dbb9d54038",
+      "release": "v0.34.22",
+      "publishedAt": "2026-10-01T22:36:17Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.23",
+      "commit": "71154c52c2a236ab04b08d9b2041f9ea8252a58c",
+      "release": "v0.34.23",
+      "publishedAt": "2026-10-05T15:29:46Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.24",
+      "commit": "3f5633b92c9508461e6e2b9e1f926487a1804c9f",
+      "release": "v0.34.24",
+      "publishedAt": "2026-10-06T18:21:55Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.34.25",
+      "commit": "dfd9e478b64d92fa25f95597b8cb81d8adee004d",
+      "release": "v0.34.25",
+      "publishedAt": "2026-10-13T12:39:31Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.35.0",
+      "commit": "dfd420fd7836ae023504a9440d9d68897745b7b4",
+      "release": "v0.35.0",
+      "publishedAt": "2026-10-16T17:06:49Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.35.0-beta1",
+      "commit": "ab5cc6115080f19b4e65b43fbfd396aaf6150e4f",
+      "release": "v0.35.0-beta1",
+      "publishedAt": "2026-10-13T15:27:33Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.35.0-beta2",
+      "commit": "0dc1f9e4ed008f2880eedf07b41741b12835cdf8",
+      "release": "v0.35.0-beta2",
+      "publishedAt": "2026-10-14T14:56:00Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.35.1",
+      "commit": "538d205f1279d5037e28fb933e631c612550f5ff",
+      "release": "v0.35.1",
+      "publishedAt": "2026-10-17T00:05:52Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.35.2",
+      "commit": "08b63c054897c030e6516e0731ab7cc62b2998b7",
+      "release": "v0.35.2",
+      "publishedAt": "2026-10-17T05:34:47Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.35.3",
+      "commit": "a2d20f8e5f32573c7a6a7e0b8900dcfeac4357e7",
+      "release": "v0.35.3",
+      "publishedAt": "2026-10-23T16:01:39Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.35.4",
+      "commit": "14ba82badb1e945ef2e758999238339404fdb788",
+      "release": "v0.35.4",
+      "publishedAt": "2026-10-24T20:08:23Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.35.5",
+      "commit": "bf0ac8a1163f151ffc3c1ccbada3f0de18a4c3b0",
+      "release": "v0.35.5",
+      "publishedAt": "2026-10-26T22:12:23Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.35.6",
+      "commit": "9f4a28f16fae951df0daf727e5e64b34ce8b77d1",
+      "release": "v0.35.6",
+      "publishedAt": "2026-10-27T21:30:07Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.35.7",
+      "commit": "c144d134d1503191b4c3fd9a866fc583b9ecea4a",
+      "release": "v0.35.7",
+      "publishedAt": "2026-10-29T18:41:06Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.35.9",
+      "commit": "7ee96860c717b1ea36870cdfa6d4bb1e9bccd6de",
+      "release": "v0.35.9",
+      "publishedAt": "2026-10-30T22:56:37Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.35.10",
+      "commit": "79aed26b677c234046ac6c82d1ed95f82b0e0227",
+      "release": "v0.35.10",
+      "publishedAt": "2026-11-03T04:05:22Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.35.11",
+      "commit": "80bff198b68f02e18e986b5535835c0e3ff6cbba",
+      "release": "v0.35.11",
+      "publishedAt": "2026-11-04T18:51:26Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.35.12",
+      "commit": "1eec6bbceeecc01d98046c5c381758a23b46483e",
+      "release": "v0.35.12",
+      "publishedAt": "2026-11-06T02:15:58Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.35.13",
+      "commit": "b46a9a7eac877aa6e6b88b5f8d382024d280cabf",
+      "release": "v0.35.13",
+      "publishedAt": "2026-11-06T18:27:47Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.35.14",
+      "commit": "09aa423bceb993cae9c7b4dd3643f55e150ba612",
+      "release": "v0.35.14",
+      "publishedAt": "2026-11-06T19:19:18Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.36.0",
+      "commit": "0211f17b71efa762242b620b91ffa5d8439522e6",
+      "release": "v0.36.0",
+      "publishedAt": "2026-11-09T16:58:23Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.36.1",
+      "commit": "bc3e3334c573c4959ec6a6745df6826d07233b4d",
+      "release": "v0.36.1",
+      "publishedAt": "2026-11-10T02:14:08Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.36.2",
+      "commit": "8b5d071eed95f07c701b32e4c64e95b03f8577c1",
+      "release": "v0.36.2",
+      "publishedAt": "2026-11-11T22:09:39Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.36.3",
+      "commit": "295829ac34a4e7043af1759be238438783720a4e",
+      "release": "v0.36.3",
+      "publishedAt": "2026-11-17T13:50:53Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.36.4",
+      "commit": "dd85bcfb8b20e599fae15298bf56db1e92947f61",
+      "release": "v0.36.4",
+      "publishedAt": "2026-11-18T21:03:09Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.36.5",
+      "commit": "b863d48df10f3b3a1460d57096d6447adf856315",
+      "release": "v0.36.5",
+      "publishedAt": "2026-11-19T23:06:22Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.36.6",
+      "commit": "1d28b8f2595f8cb60e6a554318b16d583212036d",
+      "release": "v0.36.6",
+      "publishedAt": "2026-11-21T03:21:43Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.36.7",
+      "commit": "7f10dda6629bbcfbd782948ba39acce8efca84f1",
+      "release": "v0.36.7",
+      "publishedAt": "2026-11-22T04:26:32Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.36.8",
+      "commit": "a9780cf68b5ef7210b1917bcda138054e9986add",
+      "release": "v0.36.8",
+      "publishedAt": "2026-11-25T13:43:55Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.36.9",
+      "commit": "5004a6420d1ba5743291c56ed688b42b5f9e8e10",
+      "release": "v0.36.9",
+      "publishedAt": "2026-11-26T15:03:47Z",
+      "prerelease": false
+    }
+  ]
+}

@@ -34,7 +34,7 @@ jobs:
       replay_changed: ${{ steps.filter.outputs.replay_changed }}
     steps:
       - name: Check out commit history
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
@@ -65,12 +65,12 @@ jobs:
     timeout-minutes: 70
     steps:
       - name: Check out source without recursive upstream submodules
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           submodules: false
 
       - name: Restore exact engine Git objects
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: .git/modules
           key: openfront-engine-git-${{ runner.os }}-${{ hashFiles('.gitmodules', 'engine-build/engines.json') }}
@@ -78,7 +78,7 @@ jobs:
             openfront-engine-git-${{ runner.os }}-
 
       - name: Set up pinned Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .node-version
           cache: npm
@@ -93,7 +93,7 @@ jobs:
         run: npm ci
 
       - name: Restore verified replay engine bundles
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: |
             src/renderer/engine
@@ -119,14 +119,19 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          logs=("$RUNNER_TEMP/test-ux.log" "$RUNNER_TEMP/test-coach.log" "$RUNNER_TEMP/test-opencode.log" "$RUNNER_TEMP/test-integration.log")
+          logs=("$RUNNER_TEMP/test-ux.log" "$RUNNER_TEMP/test-coach.log" "$RUNNER_TEMP/test-opencode.log" "$RUNNER_TEMP/test-integration.log" "$RUNNER_TEMP/test-actions-runtime.log")
           xvfb-run -a npm run test:ux-ui > "${logs[0]}" 2>&1 & ux_pid=$!
+
           npm run test:coach > "${logs[1]}" 2>&1 & coach_pid=$!
+
           npm run test:opencode-config > "${logs[2]}" 2>&1 & opencode_pid=$!
+
           npm run test:integration-e2e > "${logs[3]}" 2>&1 & integration_pid=$!
 
+          npm run test:actions-runtime > "${logs[4]}" 2>&1 & actions_pid=$!
+
           status=0
-          for pid in "$ux_pid" "$coach_pid" "$opencode_pid" "$integration_pid"; do
+          for pid in "$ux_pid" "$coach_pid" "$opencode_pid" "$integration_pid" "$actions_pid"; do
             wait "$pid" || status=1
           done
 
@@ -159,12 +164,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Check out source without recursive upstream submodules
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           submodules: false
 
       - name: Restore exact engine Git objects
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: .git/modules
           key: openfront-engine-git-${{ runner.os }}-${{ hashFiles('.gitmodules', 'engine-build/engines.json') }}
@@ -172,7 +177,7 @@ jobs:
             openfront-engine-git-${{ runner.os }}-
 
       - name: Set up pinned Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .node-version
           cache: npm
@@ -187,7 +192,7 @@ jobs:
         run: npm ci
 
       - name: Restore verified replay engine bundles
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: |
             src/renderer/engine

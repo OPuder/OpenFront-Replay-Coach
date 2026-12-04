@@ -145,19 +145,29 @@ export function buildEngineCoachInsights(
   samples: EngineStateSample[] = [],
 ): EngineCoachInsight[] {
   const findings: EngineCoachInsight[] = [];
-  const tileChange = review.tilesGained;
-  findings.push({
-    id: "territory-trajectory",
-    kind: "observation",
-    title: tileChange > 0 ? "Gebiet netto ausgebaut" : tileChange < 0 ? "Gebietsbestand netto gesunken" : "Gebietsbestand unverändert",
-    summary: `Dein Gebietsbestand hat sich über die Partie um ${tileChange > 0 ? "+" : ""}${tileChange.toLocaleString("de-DE")} Felder verändert.`,
-    evidence: `Start: ${review.startTiles.toLocaleString("de-DE")} Felder · Ende: ${review.endTiles.toLocaleString("de-DE")} Felder`,
-    nextStep: tileChange > 0
-      ? "Prüfe die Abschnitte mit dem stärksten Zuwachs: Welche Expansionen haben sichere Grenzen und neue Angriffsmöglichkeiten geschaffen?"
-      : "Öffne die Phasen mit Gebietsverlust und vergleiche Frontverlauf, eingehende Angriffe und verfügbare Truppenreserven.",
-    seconds: null,
-    limitation: "Der Start-/Endvergleich zeigt das Nettoergebnis, nicht den Zeitpunkt oder die Ursache einzelner Gebietsänderungen.",
-  });
+  const orderedSamples = [...samples].sort((a, b) => a.frame - b.frame);
+  const ownStateSamples = orderedSamples
+    .map(sample => sample.players.find(player => player.clientID === review.clientID))
+    .filter((player): player is EngineSamplePlayer => Boolean(player));
+  const hasSampleTerritory = ownStateSamples.length >= 2 && ownStateSamples.some(player => player.tiles > 0);
+  const territoryStart = hasSampleTerritory ? ownStateSamples[0].tiles : review.startTiles;
+  const territoryEnd = hasSampleTerritory ? ownStateSamples[ownStateSamples.length - 1].tiles : review.endTiles;
+  const hasTerritoryObservations = hasSampleTerritory || review.startTiles > 0 || review.endTiles > 0;
+  if (hasTerritoryObservations) {
+    const tileChange = territoryEnd - territoryStart;
+    findings.push({
+      id: "territory-trajectory",
+      kind: "observation",
+      title: tileChange > 0 ? "Gebiet netto ausgebaut" : tileChange < 0 ? "Gebietsbestand netto gesunken" : "Gebietsbestand unverändert",
+      summary: `Dein Gebietsbestand hat sich über die Partie um ${tileChange > 0 ? "+" : ""}${tileChange.toLocaleString("de-DE")} Felder verändert.`,
+      evidence: `Start: ${territoryStart.toLocaleString("de-DE")} Felder · Ende: ${territoryEnd.toLocaleString("de-DE")} Felder`,
+      nextStep: tileChange > 0
+        ? "Prüfe die Abschnitte mit dem stärksten Zuwachs: Welche Expansionen haben sichere Grenzen und neue Angriffsmöglichkeiten geschaffen?"
+        : "Öffne die Phasen mit Gebietsverlust und vergleiche Frontverlauf, eingehende Angriffe und verfügbare Truppenreserven.",
+      seconds: null,
+      limitation: "Der Start-/Endvergleich zeigt das Nettoergebnis, nicht den Zeitpunkt oder die Ursache einzelner Gebietsänderungen.",
+    });
+  }
 
   if (review.longestNoExpansionSeconds >= 90) {
     findings.push({
@@ -195,9 +205,8 @@ export function buildEngineCoachInsights(
     });
   }
 
-  const orderedSamples = [...samples].sort((a, b) => a.frame - b.frame);
-  const firstOwnSample = orderedSamples.map(sample => sample.players.find(player => player.clientID === review.clientID)).find((player): player is EngineSamplePlayer => Boolean(player));
-  const lastOwnSample = [...orderedSamples].reverse().map(sample => sample.players.find(player => player.clientID === review.clientID)).find((player): player is EngineSamplePlayer => Boolean(player));
+  const firstOwnSample = ownStateSamples[0];
+  const lastOwnSample = ownStateSamples[ownStateSamples.length - 1];
 
   if (firstOwnSample && lastOwnSample) {
     const earned = lastOwnSample.goldEarned - firstOwnSample.goldEarned;
@@ -244,29 +253,39 @@ export function buildEngineCoachInsights(
     }
   }
 
-  const goldDelta = review.endGold - review.startGold;
-  findings.push({
-    id: "gold-trajectory",
-    kind: "observation",
-    title: goldDelta < 0 ? "Goldbestand am Ende niedriger" : goldDelta > 0 ? "Goldbestand am Ende höher" : "Goldbestand unverändert",
-    summary: `Der Goldbestand veränderte sich netto um ${goldDelta > 0 ? "+" : ""}${goldDelta.toLocaleString("de-DE")}.`,
-    evidence: `Start: ${review.startGold.toLocaleString("de-DE")} · Ende: ${review.endGold.toLocaleString("de-DE")}`,
-    nextStep: "Vergleiche diese Entwicklung mit Zeitpunkten deiner Bau- und Upgrade-Aktionen sowie mit den Phasen, in denen du Truppen für Angriffe gebunden hast.",
-    seconds: null,
-    limitation: "Start und Ende zeigen weder die zwischenzeitliche Einkommensrate noch einzelne Baukosten. Daraus lässt sich keine Wirtschaftseffizienz berechnen.",
-  });
+  const hasSampleGold = ownStateSamples.length >= 2 && ownStateSamples.some(player => player.gold !== 0);
+  const goldStart = hasSampleGold ? ownStateSamples[0].gold : review.startGold;
+  const goldEnd = hasSampleGold ? ownStateSamples[ownStateSamples.length - 1].gold : review.endGold;
+  if (hasSampleGold || review.startGold !== 0 || review.endGold !== 0) {
+    const goldDelta = goldEnd - goldStart;
+    findings.push({
+      id: "gold-trajectory",
+      kind: "observation",
+      title: goldDelta < 0 ? "Goldbestand am Ende niedriger" : goldDelta > 0 ? "Goldbestand am Ende höher" : "Goldbestand unverändert",
+      summary: `Der Goldbestand veränderte sich netto um ${goldDelta > 0 ? "+" : ""}${goldDelta.toLocaleString("de-DE")}.`,
+      evidence: `Start: ${goldStart.toLocaleString("de-DE")} · Ende: ${goldEnd.toLocaleString("de-DE")}`,
+      nextStep: "Vergleiche diese Entwicklung mit Zeitpunkten deiner Bau- und Upgrade-Aktionen sowie mit den Phasen, in denen du Truppen für Angriffe gebunden hast.",
+      seconds: null,
+      limitation: "Start und Ende zeigen weder die zwischenzeitliche Einkommensrate noch einzelne Baukosten. Daraus lässt sich keine Wirtschaftseffizienz berechnen.",
+    });
+  }
 
-  const troopDelta = review.endTroops - review.startTroops;
-  findings.push({
-    id: "troop-trajectory",
-    kind: "observation",
-    title: troopDelta < 0 ? "Truppenbestand am Ende niedriger" : troopDelta > 0 ? "Truppenbestand am Ende höher" : "Truppenbestand unverändert",
-    summary: `Der Truppenbestand veränderte sich netto um ${troopDelta > 0 ? "+" : ""}${troopDelta.toLocaleString("de-DE")}.`,
-    evidence: `Start: ${review.startTroops.toLocaleString("de-DE")} · Ende: ${review.endTroops.toLocaleString("de-DE")}`,
-    nextStep: "Stelle Truppenentwicklung, Angriffszeitpunkte und eingehende Angriffe nebeneinander, um Phasen mit hoher Truppenbindung zu erkennen.",
-    seconds: null,
-    limitation: "Die Nettoänderung unterscheidet nicht zwischen Produktion, Verlusten, Transporten und Truppen, die weiterhin unterwegs waren.",
-  });
+  const hasSampleTroops = ownStateSamples.length >= 2 && ownStateSamples.some(player => player.troops > 0);
+  const troopStart = hasSampleTroops ? ownStateSamples[0].troops : review.startTroops;
+  const troopEnd = hasSampleTroops ? ownStateSamples[ownStateSamples.length - 1].troops : review.endTroops;
+  if (hasSampleTroops || review.startTroops > 0 || review.endTroops > 0) {
+    const troopDelta = troopEnd - troopStart;
+    findings.push({
+      id: "troop-trajectory",
+      kind: "observation",
+      title: troopDelta < 0 ? "Truppenbestand am Ende niedriger" : troopDelta > 0 ? "Truppenbestand am Ende höher" : "Truppenbestand unverändert",
+      summary: `Der Truppenbestand veränderte sich netto um ${troopDelta > 0 ? "+" : ""}${troopDelta.toLocaleString("de-DE")}.`,
+      evidence: `Start: ${troopStart.toLocaleString("de-DE")} · Ende: ${troopEnd.toLocaleString("de-DE")}`,
+      nextStep: "Stelle Truppenentwicklung, Angriffszeitpunkte und eingehende Angriffe nebeneinander, um Phasen mit hoher Truppenbindung zu erkennen.",
+      seconds: null,
+      limitation: "Die Nettoänderung unterscheidet nicht zwischen Produktion, Verlusten, Transporten und Truppen, die weiterhin unterwegs waren.",
+    });
+  }
 
   const attacks = actionReviews.filter((action) => action.type === "attack" && action.delta10s && action.delta30s);
   if (attacks.length > 0) {

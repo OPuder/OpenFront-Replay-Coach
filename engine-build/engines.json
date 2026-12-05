@@ -58,5 +58,10 @@
     "commit": "32b10caebb17230ab7c5a6027f17d3b2427c3481",
     "source": "vendor/OpenFrontIO-32b10caebb17",
     "bundleId": "32b10caebb17"
+  },
+  {
+    "commit": "f253dc565f86dc9a7bd0709bfec131dfaf4919ec",
+    "source": "vendor/OpenFrontIO-f253dc565f86",
+    "bundleId": "f253dc565f86"
   }
 ]

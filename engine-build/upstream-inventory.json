@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "upstream": "openfrontio/OpenFrontIO",
-  "fetchedAt": "2026-11-30T15:40:38.365Z",
-  "tagCount": 331,
-  "releaseCount": 307,
+  "fetchedAt": "2026-12-07T15:38:54.840Z",
+  "tagCount": 341,
+  "releaseCount": 316,
   "engines": [
     {
       "tag": "attack-meta-test",
@@ -11,11 +11,6 @@
       "release": "Attack Meta Test",
       "publishedAt": "2025-07-27T03:12:54Z",
       "prerelease": false
-    },
-    {
-      "tag": "main",
-      "commit": "db8817fa9e22dad8468895b3caef36aa4fbd4146",
-      "channel": "main"
     },
     {
       "tag": "meta-test2",
@@ -30,6 +25,10 @@
       "release": "test-release",
       "publishedAt": "2026-08-26T22:39:31Z",
       "prerelease": false
+    },
+    {
+      "tag": "untagged-9804200201c34f3b693b",
+      "commit": "b6cf48a1f2a77531e1e42b17e82b757c2f0e020f"
     },
     {
       "tag": "v0.3.6",
@@ -2254,6 +2253,69 @@
       "commit": "5004a6420d1ba5743291c56ed688b42b5f9e8e10",
       "release": "v0.36.9",
       "publishedAt": "2026-11-26T15:03:47Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.36.10",
+      "commit": "a7a5bb588f68e7facc9f448c12c886c08ed5bffe",
+      "release": "v0.36.10",
+      "publishedAt": "2026-11-30T17:39:13Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.36.11",
+      "commit": "29a5c4119ae305d74145dd50954e98c425aa1b79",
+      "release": "v0.36.11",
+      "publishedAt": "2026-12-01T17:22:44Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.36.12",
+      "commit": "b73086031c1f2a42d468207b9a66ad6895585b12",
+      "release": "v0.36.12",
+      "publishedAt": "2026-12-02T13:54:33Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.37.0",
+      "commit": "b6cf48a1f2a77531e1e42b17e82b757c2f0e020f",
+      "release": "v0.37.0",
+      "publishedAt": "2026-12-03T18:48:43Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.37.0-beta1",
+      "commit": "346f12b5cfd28afac161ae0d1192083316a0b8d8",
+      "release": "v0.37.0-beta1",
+      "publishedAt": "2026-12-01T17:29:11Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.37.0-beta2",
+      "commit": "485d52f22f87dac99d5115d3f8ef997ec5a626ac",
+      "release": "v0.37.0-beta2",
+      "publishedAt": "2026-12-02T17:51:53Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.37.1",
+      "commit": "ca94d7040cb3940d4c5cbc587ae5c7dbcb81865b",
+      "release": "v0.37.1",
+      "publishedAt": "2026-12-04T04:13:34Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.37.2",
+      "commit": "4c138a3412359a0510dae4f75bd31e669fe8b770",
+      "release": "v0.37.2",
+      "publishedAt": "2026-12-04T20:31:30Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.37.3",
+      "commit": "d796769165dae977114777e5797c955fd79c7cb4",
+      "release": "v0.37.3",
+      "publishedAt": "2026-12-06T15:45:04Z",
       "prerelease": false
     }
   ]

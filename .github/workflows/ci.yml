@@ -63,7 +63,9 @@ jobs:
           fi
 
   validate:
-    if: github.event_name != 'schedule'
+    if: |
+      github.event_name != 'schedule' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     name: Core tests, engine validation and production build
     runs-on: ubuntu-latest
     timeout-minutes: 70

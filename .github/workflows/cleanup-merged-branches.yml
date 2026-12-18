@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Delete allowlisted branches only after exact merged-head verification
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9.0.0
         with:
           script: |
             const owner = context.repo.owner;

@@ -19,6 +19,7 @@
     "prepare:engines": "node scripts/prepare-engines.mjs",
     "test:integration-e2e": "node --import ./node_modules/tsx/dist/loader.mjs --test scripts/integration-e2e-contract.test.mjs",
     "test:opencode-config": "node --test scripts/opencode-config.test.mjs",
+    "test:actions-runtime": "node scripts/actions-runtime-contract.test.mjs",
     "test:ux-ui": "node --check scripts/replay-visualization-ui-test.mjs && electron --no-sandbox scripts/replay-visualization-ui-test.mjs"
   },
   "dependencies": {

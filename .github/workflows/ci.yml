@@ -16,7 +16,7 @@ on:
     # Full live-replay/browser validation runs weekly, not on every PR.
     - cron: "41 3 * * 1"
   workflow_run:
-    workflows: ["Sync OpenFront historical engine inventory"]
+    workflows: ["Discover new OpenFront engine revisions"]
     types: [completed]
     branches: [main]
 

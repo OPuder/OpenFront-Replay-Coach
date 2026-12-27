@@ -17,6 +17,7 @@ const loaders: Record<string, () => Promise<ReplayEngineModule>> = {
   "7f34e15908286d490715c6e4af8c47df5b1b3fcc": () => import("./engine/replay-engine-7f34e1590828.js"),
   "445721718207b6e0f068258cd8ff2eccd13d198e": () => import("./engine/replay-engine-445721718207.js"),
   "32b10caebb17230ab7c5a6027f17d3b2427c3481": () => import("./engine/replay-engine-32b10caebb17.js"),
+  "08a2d58deaf6a14e4d242e7c6e8a432061a3fc68": () => import("./engine/replay-engine-08a2d58deaf6.js"),
 };
 
 export async function loadReplayEngineModule(commit: string): Promise<ReplayEngineModule> {

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "upstream": "openfrontio/OpenFrontIO",
-  "fetchedAt": "2026-12-21T11:57:55.905Z",
-  "tagCount": 348,
-  "releaseCount": 323,
+  "fetchedAt": "2026-12-28T13:20:32.321Z",
+  "tagCount": 350,
+  "releaseCount": 325,
   "engines": [
     {
       "tag": "attack-meta-test",
@@ -14,7 +14,7 @@
     },
     {
       "tag": "main",
-      "commit": "9f257004e41c1d33ee6977092b79bd1320f1075d",
+      "commit": "9392e01013908a957373cc3ffa3ee2b1d9241952",
       "channel": "main"
     },
     {
@@ -2370,6 +2370,20 @@
       "commit": "0fa969729af9571dd620aa9e5018b37f72a46063",
       "release": "v0.38.3",
       "publishedAt": "2026-12-18T19:40:56Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.38.4",
+      "commit": "b065a432b41f68ff380317f070c5ee25711c7399",
+      "release": "v0.38.4",
+      "publishedAt": "2026-12-22T17:56:42Z",
+      "prerelease": false
+    },
+    {
+      "tag": "v0.38.5",
+      "commit": "8709f29dea742d57dd227030e101d605bd161d9d",
+      "release": "v0.38.5",
+      "publishedAt": "2026-12-24T01:59:44Z",
       "prerelease": false
     }
   ]

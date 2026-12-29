@@ -26,7 +26,7 @@ jobs:
           persist-credentials: true
 
       - name: Set up Node.js and restore npm package cache
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: "24.15.0"
           cache: npm

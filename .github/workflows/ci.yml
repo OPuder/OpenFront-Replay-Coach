@@ -70,9 +70,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 70
     steps:
-      - name: Check out source without recursive upstream submodules
+      - name: Check out exact triggering commit without recursive upstream submodules
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           submodules: false
 
       - name: Restore exact engine Git objects
@@ -165,9 +166,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Check out source without recursive upstream submodules
+      - name: Check out exact triggering commit without recursive upstream submodules
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           submodules: false
 
       - name: Restore exact engine Git objects

@@ -15,6 +15,10 @@ on:
   schedule:
     # Full live-replay/browser validation runs weekly, not on every PR.
     - cron: "41 3 * * 1"
+  workflow_run:
+    workflows: ["Discover new OpenFront engine revisions"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -59,14 +63,17 @@ jobs:
           fi
 
   validate:
-    if: github.event_name != 'schedule'
+    if: |
+      github.event_name != 'schedule' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     name: Core tests, engine validation and production build
     runs-on: ubuntu-latest
     timeout-minutes: 70
     steps:
-      - name: Check out source without recursive upstream submodules
+      - name: Check out exact triggering commit without recursive upstream submodules
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           submodules: false
 
       - name: Restore exact engine Git objects
@@ -151,6 +158,7 @@ jobs:
           (
             (github.event_name == 'workflow_dispatch' && inputs.include_live_replay) ||
             ((github.event_name == 'pull_request' || github.event_name == 'push') && needs.detect-replay-changes.outputs.replay_changed == 'true')
+            || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
           )
         )
       )
@@ -158,9 +166,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Check out source without recursive upstream submodules
+      - name: Check out exact triggering commit without recursive upstream submodules
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           submodules: false
 
       - name: Restore exact engine Git objects

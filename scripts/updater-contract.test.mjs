@@ -76,6 +76,8 @@ assert.doesNotMatch(renderer, /Web\/PWA|serviceWorker|isBrowserPwa/);
 assert.doesNotMatch(releaseWorkflow, /assembleDebug/);
 const ciWorkflow = read(".github/workflows/ci.yml");
 assert.ok(ciWorkflow.includes("github.event_name == 'push'") && ciWorkflow.includes("needs.detect-replay-changes.outputs.replay_changed == 'true'"), "Replay-sensitive commits pushed to main must trigger the live replay regression job.");
+assert.equal(ciWorkflow.split("ref: ${{ github.event.workflow_run.head_sha || github.sha }}").length - 1, 2,
+  "Core and live-replay validation after engine discovery must check out the exact triggering workflow-run commit.");
 const liveReplayJob = ciWorkflow.slice(ciWorkflow.indexOf("  live-replay:"));
 assert.ok(liveReplayJob.includes("needs: [detect-replay-changes, validate]") && liveReplayJob.includes("needs.validate.result == 'success'"),
   "Live replay CI must reuse the successful core engine preparation cache instead of building historical engines in parallel a second time.");
@@ -589,8 +591,12 @@ const androidValidationWorkflow = read(".github/workflows/update-validation.yml"
 assert.ok(androidValidationWorkflow.includes("bash -n scripts/test-android-release-upgrade.sh"));
 assert.ok(androidValidationWorkflow.includes("bash -n scripts/android-emulator-diagnostics.sh"));
 const androidValidationArtifactName = "updater-validation-android-${{ github.run_id }}-${{ github.run_attempt }}";
-assert.equal(androidValidationWorkflow.split(`name: ${androidValidationArtifactName}`).length - 1, 2,
-  "Android validation upload and download must use the same unique run-attempt artifact name to avoid stale artifacts after reruns.");
+assert.equal(androidValidationWorkflow.split(`name: ${androidValidationArtifactName}`).length - 1, 1,
+  "Android validation must upload one unique artifact per workflow attempt.");
+assert.match(androidValidationWorkflow, /id: validated_production_apk[\s\S]*?uses: actions\/upload-artifact@v4/,
+  "The production APK upload step must expose its immutable artifact ID.");
+assert.match(androidValidationWorkflow, /uses: actions\/download-artifact@v4[\s\S]*?artifact-ids: \$\{\{ steps\.validated_production_apk\.outputs\.artifact-id \}\}/,
+  "The production APK must be downloaded by the exact upload's immutable artifact ID, not looked up by name.");
 assert.doesNotMatch(androidValidationWorkflow, /name: updater-validation-android\s*$/m,
   "Android validation must not reuse a static artifact name across workflow attempts.");
 const androidDiagnosticsScript = read("scripts/android-emulator-diagnostics.sh");

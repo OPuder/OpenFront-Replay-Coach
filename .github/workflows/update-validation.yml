@@ -505,7 +505,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Download uploaded APK by its immutable artifact ID for byte-for-byte verification
+      - name: Download uploaded APK for byte-for-byte verification
         uses: actions/download-artifact@v8.0.2
         with:
           artifact-ids: ${{ steps.validated_production_apk.outputs.artifact-id }}

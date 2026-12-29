@@ -76,6 +76,8 @@ assert.doesNotMatch(renderer, /Web\/PWA|serviceWorker|isBrowserPwa/);
 assert.doesNotMatch(releaseWorkflow, /assembleDebug/);
 const ciWorkflow = read(".github/workflows/ci.yml");
 assert.ok(ciWorkflow.includes("github.event_name == 'push'") && ciWorkflow.includes("needs.detect-replay-changes.outputs.replay_changed == 'true'"), "Replay-sensitive commits pushed to main must trigger the live replay regression job.");
+assert.equal(ciWorkflow.split("ref: ${{ github.event.workflow_run.head_sha || github.sha }}").length - 1, 2,
+  "Core and live-replay validation after engine discovery must check out the exact triggering workflow-run commit.");
 const liveReplayJob = ciWorkflow.slice(ciWorkflow.indexOf("  live-replay:"));
 assert.ok(liveReplayJob.includes("needs: [detect-replay-changes, validate]") && liveReplayJob.includes("needs.validate.result == 'success'"),
   "Live replay CI must reuse the successful core engine preparation cache instead of building historical engines in parallel a second time.");

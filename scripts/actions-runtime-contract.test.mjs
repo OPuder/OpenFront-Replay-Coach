@@ -6,16 +6,16 @@ const workflowDir = path.resolve(".github/workflows");
 const workflows = fs.readdirSync(workflowDir).filter(name => name.endsWith(".yml"));
 const expected = new Map([
   ["actions/checkout", "v7.0.1"],
-  ["actions/setup-node", "v7.1.0"],
+  ["actions/setup-node", "v7.2.0"],
   ["actions/cache", "v6.1.0"],
   ["actions/upload-artifact", "v7.0.2"],
   ["actions/download-artifact", "v8.0.2"],
   ["actions/setup-java", "v6.3.0"],
   ["actions/github-script", "v9.0.0"],
-  ["softprops/action-gh-release", "v3.0.4"],
+  ["softprops/action-gh-release", "v3.1.1"],
   ["android-actions/setup-android", "v4.0.4"],
   ["reactivecircus/android-emulator-runner", "v2.38.0"],
-  ["gradle/actions/setup-gradle", "v6.4.1"],
+  ["gradle/actions/setup-gradle", "v6.5.0"],
 ]);
 
 let checked = 0;

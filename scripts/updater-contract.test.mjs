@@ -584,8 +584,12 @@ const androidValidationWorkflow = read(".github/workflows/update-validation.yml"
 assert.ok(androidValidationWorkflow.includes("bash -n scripts/test-android-release-upgrade.sh"));
 assert.ok(androidValidationWorkflow.includes("bash -n scripts/android-emulator-diagnostics.sh"));
 const androidValidationArtifactName = "updater-validation-android-${{ github.run_id }}-${{ github.run_attempt }}";
-assert.equal(androidValidationWorkflow.split(`name: ${androidValidationArtifactName}`).length - 1, 2,
-  "Android validation upload and download must use the same unique run-attempt artifact name to avoid stale artifacts after reruns.");
+assert.equal(androidValidationWorkflow.split(`name: ${androidValidationArtifactName}`).length - 1, 1,
+  "Android validation must upload one unique artifact per workflow attempt.");
+assert.match(androidValidationWorkflow, /id: validated_production_apk[\s\S]*?uses: actions\/upload-artifact@v7\.0\.2/,
+  "The production APK upload step must expose its immutable artifact ID.");
+assert.match(androidValidationWorkflow, /uses: actions\/download-artifact@v8\.0\.2[\s\S]*?artifact-ids: \$\{\{ steps\.validated_production_apk\.outputs\.artifact-id \}\}/,
+  "The production APK must be downloaded by the exact upload's immutable artifact ID, not looked up by name.");
 assert.doesNotMatch(androidValidationWorkflow, /name: updater-validation-android\s*$/m,
   "Android validation must not reuse a static artifact name across workflow attempts.");
 const androidDiagnosticsScript = read("scripts/android-emulator-diagnostics.sh");

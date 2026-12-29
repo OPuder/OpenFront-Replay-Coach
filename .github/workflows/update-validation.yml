@@ -496,6 +496,7 @@ jobs:
         run: bash scripts/verify-android-release-signing.sh
 
       - name: Upload validated production APK
+        id: validated_production_apk
         uses: actions/upload-artifact@v4
         with:
           name: updater-validation-android-${{ github.run_id }}-${{ github.run_attempt }}
@@ -503,10 +504,10 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Download uploaded APK for byte-for-byte verification
+      - name: Download uploaded APK by its immutable artifact ID for byte-for-byte verification
         uses: actions/download-artifact@v4
         with:
-          name: updater-validation-android-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ steps.validated_production_apk.outputs.artifact-id }}
           path: ${{ runner.temp }}/verified-android-artifact
 
       - name: Verify uploaded production APK hash and signature

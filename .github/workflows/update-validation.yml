@@ -523,3 +523,14 @@ jobs:
           build_tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
           "$build_tools/apksigner" verify --verbose "$uploaded_apk"
           echo "Uploaded production APK byte-for-byte verified: $uploaded_sha256"
+
+      - name: Verify Android APK includes upstream OpenFront license
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          apk="$RUNNER_TEMP/verified-android-artifact/app-release.apk"
+          license="$(unzip -p "$apk" assets/public/licenses/OpenFrontIO-AGPL-3.0.txt)"
+          grep -F "GNU AFFERO GENERAL PUBLIC LICENSE" <<< "$license"
+          grep -F "ADDITIONAL TERMS (AGPL v3 Section 7)" <<< "$license"
+          grep -F "Copyright Preservation Requirement" <<< "$license"
+          echo "ANDROID_LICENSE_RESOURCE_OK"

@@ -83,6 +83,18 @@ assert.match(ciWorkflow, /github\.event_name == 'schedule'/,
   "Scheduled live replay validation must still run when core validation is intentionally skipped.");
 assert.ok(ciWorkflow.includes("engine-build/") && ciWorkflow.includes(".gitmodules") && ciWorkflow.includes("vendor/") && ciWorkflow.includes("scripts/(build-engines|prepare-engines|validate-engine-pin"), "Engine source, catalog and pin changes must trigger the real replay regression job.");
 const packageJson = JSON.parse(read("package.json"));
+const openfrontLicense = read("public/licenses/OpenFrontIO-AGPL-3.0.txt");
+const rendererMain = read("src/renderer/main.tsx");
+assert.match(openfrontLicense, /GNU AFFERO GENERAL PUBLIC LICENSE/);
+assert.match(openfrontLicense, /ADDITIONAL TERMS \(AGPL v3 Section 7\)/);
+assert.match(openfrontLicense, /Copyright Preservation Requirement/);
+assert.equal(packageJson.build.extraResources[0].from, "public/licenses/OpenFrontIO-AGPL-3.0.txt",
+  "Windows builds must package the tracked upstream OpenFront license instead of depending on an optional submodule checkout.");
+assert.equal(packageJson.build.extraResources[0].to, "licenses/OpenFrontIO-AGPL-3.0.txt");
+assert.match(rendererMain, /© OpenFront and Contributors/);
+assert.match(rendererMain, /Keine Gewährleistung/);
+assert.match(rendererMain, /Inoffizieller Begleiter, nicht mit OpenFront verbunden/);
+assert.match(rendererMain, /licenses\/OpenFrontIO-AGPL-3\.0\.txt/);
 assert.equal(packageJson.scripts["test:opencode-config"], "node --test scripts/opencode-config.test.mjs",
   "The OpenCode specialist configuration test script must remain available.");
 assert.match(ciWorkflow, /npm run test:opencode-config/,

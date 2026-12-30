@@ -8,6 +8,17 @@ const port = 9222;
 if (!fs.existsSync(executable)) {
   throw new Error("Packaged Windows executable is missing: " + executable);
 }
+const licenseResource = path.resolve("release/win-unpacked/resources/licenses/OpenFrontIO-AGPL-3.0.txt");
+if (!fs.existsSync(licenseResource)) {
+  throw new Error("Packaged Windows app is missing the upstream OpenFront AGPL license resource: " + licenseResource);
+}
+const licenseText = fs.readFileSync(licenseResource, "utf8");
+if (!licenseText.includes("GNU AFFERO GENERAL PUBLIC LICENSE") ||
+    !licenseText.includes("ADDITIONAL TERMS (AGPL v3 Section 7)") ||
+    !licenseText.includes("Copyright Preservation Requirement")) {
+  throw new Error("Packaged OpenFront license resource is incomplete or does not match the upstream license notice.");
+}
+console.log("WINDOWS_LICENSE_RESOURCE_OK", JSON.stringify({ bytes: fs.statSync(licenseResource).size }));
 const child = spawn(executable, [
   "--no-sandbox",
   "--disable-gpu",
